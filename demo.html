@@ -342,7 +342,7 @@ footer .script{font-size:40px;color:var(--ink)}
 const RAW = JSON.parse(document.getElementById("wedding-config").textContent);
 const BE = RAW.backend || null;
 const rpc = async (fn, args) => {
-  const r = await fetch(BE.url + "/rest/v1/rpc/" + fn, {method:"POST", headers:{"apikey":BE.key, "Content-Type":"application/json"}, body:JSON.stringify(args)});
+  const r = await fetch(BE.url + "/rest/v1/rpc/" + fn, {method:"POST", headers:{"apikey":BE.key, "Content-Type":"application/json", "Content-Profile":"hochzeit"}, body:JSON.stringify(args)});
   if (!r.ok) throw new Error(r.status); return r.json();
 };
 let C = RAW, SERVER = null;

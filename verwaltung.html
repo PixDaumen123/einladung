@@ -148,7 +148,7 @@ td code{font:12px var(--mono);word-break:break-all}
   </fieldset>
 </main>
 
-<script id="backend" type="application/json">{"url": "https://imksysvoamptbpcqdxsv.supabase.co", "key": "sb_publishable_0dWbLOa1DSc2CVGIwsToPA_23Pv0okh", "site": "https://pixdaumen123.github.io/einladung/"}</script>
+<script id="backend" type="application/json">{"url": "https://ikjcmqlafpynogzirndz.supabase.co", "key": "sb_publishable_nVLP1o5FMsxNcbouualJHg_wWLNJWiy", "site": "https://pixdaumen123.github.io/einladung/"}</script>
 <script>
 (() => {
 const BE = JSON.parse(document.getElementById("backend").textContent);
@@ -263,7 +263,7 @@ if (BE) {
   const KEY = "adminKey";
   const getKey = () => { try { return sessionStorage.getItem(KEY) || ""; } catch { return $("#akey").value; } };
   const rpc = async (fn, args) => {
-    const r = await fetch(BE.url + "/rest/v1/rpc/" + fn, {method:"POST", headers:{"apikey":BE.key,"Content-Type":"application/json"}, body:JSON.stringify({p_key:getKey(), ...args})});
+    const r = await fetch(BE.url + "/rest/v1/rpc/" + fn, {method:"POST", headers:{"apikey":BE.key,"Content-Type":"application/json","Content-Profile":"hochzeit"}, body:JSON.stringify({p_key:getKey(), ...args})});
     const j = await r.json().catch(()=>null);
     if (!r.ok) throw new Error(j?.message || r.status); return j;
   };

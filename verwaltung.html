@@ -32,6 +32,8 @@ table{width:100%;border-collapse:collapse;font-size:13px}td,th{text-align:left;p
 td code{font:12px var(--mono);word-break:break-all}
 .tw{overflow-x:auto}
 .ok{color:var(--accent);font-size:13px}
+.btnlike{display:inline-flex;flex-direction:row;font:500 13px var(--f);color:var(--ink);border:1px solid var(--ink);border-radius:6px;padding:8px 14px;cursor:pointer}
+#mediaPrev img{height:64px;width:64px;object-fit:cover;border-radius:4px}
 :focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 </style>
 
@@ -50,7 +52,7 @@ td code{font:12px var(--mono);word-break:break-all}
 
   <fieldset id="rsvpBox" hidden><h2 id="rsvpTitle">Zusagen</h2>
     <p class="sub" id="rsvpSum" style="margin:0"></p>
-    <div class="tw"><table><thead><tr><th>Gast</th><th>Geöffnet</th><th>Antwort</th><th>Personen & Essen</th><th>Nachricht</th></tr></thead><tbody id="rsvpRows"></tbody></table></div>
+    <div class="tw"><table><thead><tr><th>Gast</th><th>Geöffnet</th><th>Antwort</th><th>Personen</th><th>Nachricht</th></tr></thead><tbody id="rsvpRows"></tbody></table></div>
     <div class="actions"><button type="button" id="csv">Als Tabelle kopieren (Excel)</button><button type="button" id="closeR">Schließen</button></div>
   </fieldset>
 
@@ -81,6 +83,22 @@ td code{font:12px var(--mono);word-break:break-all}
 
   <fieldset><h2>Ablauf</h2><div id="schedule"></div><div><button type="button" data-add="schedule">+ Programmpunkt</button></div></fieldset>
   <fieldset><h2>Orte</h2><div id="venues"></div><div><button type="button" data-add="venues">+ Ort</button></div></fieldset>
+
+  <fieldset><h2>Fotos &amp; Video</h2>
+    <p class="sub" style="margin:0">Alles optional. Ohne Titelbild zeigt die Einladung einen gezeichneten Blumenkranz. Für längere Videos spart ein YouTube-Link („nicht gelistet“) Speicher und Kosten; eigene Dateien maximal 50 MB.</p>
+    <div class="grid">
+      <label>Titelbild (Link)<input id="pcover" placeholder="https://…"></label>
+      <label>Video der Brautleute (YouTube-, Vimeo- oder Datei-Link)<input id="video" placeholder="https://youtu.be/…"></label>
+    </div>
+    <label>Galerie (ein Bild-Link pro Zeile)<textarea id="pgal" placeholder="https://…"></textarea></label>
+    <div class="actions up" hidden>
+      <label class="btnlike">Titelbild hochladen<input type="file" id="upCover" accept="image/*" hidden></label>
+      <label class="btnlike">Galerie-Fotos hochladen<input type="file" id="upGal" accept="image/*" multiple hidden></label>
+      <label class="btnlike">Video hochladen<input type="file" id="upVideo" accept="video/mp4,video/quicktime,video/webm" hidden></label>
+      <span class="ok" id="upMsg"></span>
+    </div>
+    <div id="mediaPrev" class="actions"></div>
+  </fieldset>
 
   <fieldset><h2>Dresscode & Geschenke</h2>
     <div class="grid">
@@ -190,6 +208,8 @@ $("#gen").onclick = () => {
     music: {src:v("music")},
     contact: {name:v("cname"), phone:v("cphone")},
     style: {opener:v("opener"), skin:v("skin"), effect:v("effect")},
+    photos: {cover:v("pcover"), gallery:$("#pgal").value.split("\n").map(x=>x.trim()).filter(x=>/^https:\/\//.test(x))},
+    video: {url:v("video")},
     guests
   };
   $("#cfg").textContent = JSON.stringify(cfg, null, 2);
@@ -216,6 +236,12 @@ $("#loadBtn").onclick = () => {
   try { fill(JSON.parse(ta.value)); ta.hidden = true; ta.value=""; $("#msg").textContent = "Geladen. Bestehende Gast-Links bleiben gleich."; }
   catch { $("#msg").textContent = "Das ist kein gültiges JSON."; }
 };
+function showPrev(){
+  const pv = $("#mediaPrev"); if (!pv) return;
+  const imgs = [v("pcover"), ...$("#pgal").value.split("\n").map(x=>x.trim())].filter(x=>/^https:\/\//.test(x));
+  pv.innerHTML = imgs.map(u=>`<img src="${esc(u)}" alt="">`).join("") + (v("video")?`<span class="ok">Video gesetzt ✓</span>`:"");
+}
+["pcover","pgal","video"].forEach(id=>$("#"+id).addEventListener("change", showPrev));
 function fill(c){
   {
     const set = (id,val) => { if ($("#"+id)) $("#"+id).value = val ?? ""; };
@@ -224,7 +250,7 @@ function fill(c){
     set("hl_de",c.headline?.de); set("hl_tr",c.headline?.tr); set("in_de",c.intro?.de); set("in_tr",c.intro?.tr);
     set("dc_de",c.dresscode?.text?.de); set("dc_tr",c.dresscode?.text?.tr); set("dc_col",(c.dresscode?.colors||[]).join(", "));
     set("g_de",c.gifts?.text?.de); set("g_tr",c.gifts?.text?.tr); set("holder",c.gifts?.holder); set("iban",c.gifts?.iban); set("glink",c.gifts?.link);
-    set("cname",c.contact?.name); set("cphone",c.contact?.phone); set("music",c.music?.src); set("cid",c.id); set("opener",c.style?.opener||"gate"); set("skin",c.style?.skin||"salbei"); set("effect",c.style?.effect||"blaetter");
+    set("cname",c.contact?.name); set("cphone",c.contact?.phone); set("music",c.music?.src); set("cid",c.id); set("pcover",c.photos?.cover); set("pgal",(c.photos?.gallery||[]).join("\n")); set("video",c.video?.url); showPrev(); set("opener",c.style?.opener||"gate"); set("skin",c.style?.skin||"salbei"); set("effect",c.style?.effect||"blaetter");
     ["schedule","venues","hotels","guests"].forEach(k=>$("#"+k).innerHTML="");
     (c.schedule||[]).forEach(s=>addRow("schedule",{time:s.time,t_de:s.title?.de,t_tr:s.title?.tr,p_de:s.place?.de,p_tr:s.place?.tr}));
     (c.venues||[]).forEach(x=>addRow("venues",{l_de:x.label?.de,l_tr:x.label?.tr,name:x.name,address:x.address,n_de:x.note?.de,n_tr:x.note?.tr}));
@@ -260,6 +286,38 @@ if (BE) {
   $("#newC").onclick = () => { fill({couple:{a:"",b:"",initials:""}, headline:{de:"Wir heiraten",tr:"Evleniyoruz"}, style:{opener:"gate",skin:"salbei",effect:"blaetter"}}); $("#cid").value=""; $("#links").innerHTML=""; $("#cfg").textContent=""; cfg=null; $("#a").focus(); };
   if (getKey()) list();
 
+  /* ---------- Uploads: Fotos (verkleinert) und Video ---------- */
+  document.querySelector(".up").hidden = false;
+  const um = t => $("#upMsg").textContent = t;
+  const shrink = file => new Promise((res, rej) => {
+    const img = new Image(); img.onload = () => {
+      const k = Math.min(1, 2000 / Math.max(img.width, img.height)), c = document.createElement("canvas");
+      c.width = Math.round(img.width * k); c.height = Math.round(img.height * k);
+      c.getContext("2d").drawImage(img, 0, 0, c.width, c.height); c.toBlob(b => b ? res(b) : rej(new Error("Bild")), "image/jpeg", .85);
+    }; img.onerror = () => rej(new Error("Bild nicht lesbar")); img.src = URL.createObjectURL(file);
+  });
+  const upload = async (blob, type) => {
+    if (!v("cid")) $("#gen").click();
+    const r = await fetch(BE.url + "/functions/v1/upload-url", {method:"POST", headers:{"apikey":BE.key, "Content-Type":"application/json"}, body:JSON.stringify({key:getKey(), wedding:v("cid"), type})});
+    const j = await r.json().catch(()=>({})); if (!r.ok) throw new Error(j.error || r.status);
+    await new Promise((res, rej) => {
+      const fd = new FormData(); fd.append("cacheControl", "31536000"); fd.append("", blob);
+      const x = new XMLHttpRequest(); x.open("PUT", j.signedUrl); x.setRequestHeader("x-upsert", "false");
+      x.upload.onprogress = e => e.lengthComputable && um(`Lädt hoch … ${Math.round(e.loaded / e.total * 100)} %`);
+      x.onload = () => x.status < 300 ? res() : rej(new Error("Upload " + x.status)); x.onerror = () => rej(new Error("Verbindung"));
+      x.send(fd);
+    });
+    return j.publicUrl;
+  };
+  $("#upCover").onchange = async e => { const f = e.target.files[0]; if (!f) return;
+    try { um("Bereite Bild vor …"); $("#pcover").value = await upload(await shrink(f), "image/jpeg"); um("Titelbild hochgeladen. Speichern nicht vergessen."); showPrev(); } catch (er) { um("Fehler: " + er.message); } e.target.value = ""; };
+  $("#upGal").onchange = async e => { const fs = [...e.target.files]; let n = 0;
+    for (const f of fs) { try { um(`Foto ${++n} von ${fs.length} …`); const u = await upload(await shrink(f), "image/jpeg"); $("#pgal").value = ($("#pgal").value.trim() + "\n" + u).trim(); showPrev(); } catch (er) { um("Fehler: " + er.message); return; } }
+    um(`${fs.length} Fotos hochgeladen. Speichern nicht vergessen.`); e.target.value = ""; };
+  $("#upVideo").onchange = async e => { const f = e.target.files[0]; if (!f) return;
+    if (f.size > 50 * 1024 * 1024) { um("Das Video ist größer als 50 MB. Bitte kürzen/komprimieren oder als YouTube-Link (nicht gelistet) eintragen."); e.target.value=""; return; }
+    try { $("#video").value = await upload(f, f.type || "video/mp4"); um("Video hochgeladen. Speichern nicht vergessen."); showPrev(); } catch (er) { um("Fehler: " + er.message); } e.target.value = ""; };
+
   $("#saveDb").onclick = async () => {
     $("#gen").click();
     if (!cfg.couple.a || !cfg.couple.b) { $("#msg").textContent = "Bitte beide Namen eintragen."; return; }
@@ -268,7 +326,6 @@ if (BE) {
   };
 
   let lastRows = [], lastId = "";
-  const diet = p => [p.dietLabel, p.allergies].filter(Boolean).join(", ");
   async function showRsvps(id){
     lastRows = await rpc("admin_rsvps", {p_id:id}); lastId = id;
     const yes = lastRows.filter(r=>r.attending===true), no = lastRows.filter(r=>r.attending===false);
@@ -278,14 +335,14 @@ if (BE) {
     const d = x => x ? new Date(x).toLocaleString("de-DE",{day:"2-digit",month:"2-digit",hour:"2-digit",minute:"2-digit"}) : "–";
     $("#rsvpRows").innerHTML = lastRows.map(r => `<tr><td>${esc(r.name)}<br><small>max. ${r.max}</small></td><td>${d(r.opened_at)}</td>
       <td>${r.attending===true?"Kommt":r.attending===false?"Kommt nicht":"Offen"}</td>
-      <td>${(r.persons||[]).map(p=>`${esc(p.name)}${diet(p)?` <small>(${esc(diet(p))})</small>`:""}`).join("<br>")}</td><td>${esc(r.message||"")}</td></tr>`).join("");
+      <td>${(r.persons||[]).map(p=>esc(p.name)).join("<br>")}</td><td>${esc(r.message||"")}</td></tr>`).join("");
     $("#rsvpBox").hidden = false; $("#rsvpBox").scrollIntoView({behavior:"smooth"});
   }
   $("#closeR").onclick = () => $("#rsvpBox").hidden = true;
   $("#csv").onclick = e => {
-    const rows = [["Gast","Antwort","Person","Essen","Allergien","Nachricht","Geöffnet"]];
+    const rows = [["Gast","Antwort","Person","Nachricht","Geöffnet"]];
     lastRows.forEach(r => { const ps = r.persons?.length ? r.persons : [{}];
-      ps.forEach(p => rows.push([r.name, r.attending===true?"Ja":r.attending===false?"Nein":"Offen", p.name||"", p.dietLabel||"", p.allergies||"", r.message||"", r.opened_at?"Ja":"Nein"])); });
+      ps.forEach(p => rows.push([r.name, r.attending===true?"Ja":r.attending===false?"Nein":"Offen", p.name||"", r.message||"", r.opened_at?"Ja":"Nein"])); });
     copy(rows.map(r=>r.map(c=>String(c).replace(/[\t\n]/g," ")).join("\t")).join("\n"), e.target);
   };
 }

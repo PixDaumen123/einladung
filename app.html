@@ -1,0 +1,721 @@
+<!doctype html>
+<html lang="de">
+<meta name="robots" content="noindex,nofollow">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Meine Einladungen</title>
+<meta name="theme-color" content="#3f4c41">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Jost:wght@300;400;500&display=swap">
+<script id="backend" type="application/json">{"url": "https://ikjcmqlafpynogzirndz.supabase.co", "key": "sb_publishable_nVLP1o5FMsxNcbouualJHg_wWLNJWiy", "site": "https://pixdaumen123.github.io/einladung/"}</script>
+<style>
+:root{--bg:#f4f2ec;--card:#fffdf8;--ink:#26332b;--muted:#6b766d;--line:#e3ded2;--accent:#3f4c41;--accent-2:#5f7464;--gold:#ad8a45;--err:#a33a3a;--ok:#3c7a4a;
+  --r:16px;--f-d:"Cormorant Garamond",Georgia,serif;--f-b:"Jost","Helvetica Neue",Arial,sans-serif;color-scheme:light}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 var(--f-b);-webkit-font-smoothing:antialiased}
+[hidden]{display:none!important}
+a{color:var(--accent)}
+h1,h2,h3{font-family:var(--f-d);font-weight:500;margin:0;line-height:1.15}
+h1{font-size:34px}h2{font-size:28px}h3{font-size:21px}
+p{margin:0}
+.muted{color:var(--muted)}.small{font-size:14px}
+button,input,textarea,select{font:inherit;color:inherit}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:1px solid var(--accent);background:transparent;color:var(--accent);border-radius:999px;padding:12px 20px;cursor:pointer;text-decoration:none;font-weight:500;min-height:48px;transition:.15s}
+.btn.solid{background:var(--accent);color:#fff}
+.btn.solid:hover{background:#2f3a31}
+.btn.ghost{border-color:transparent}
+.btn.small{min-height:38px;padding:7px 14px;font-size:14px}
+.btn.wa{background:#25d366;border-color:#25d366;color:#fff}
+.btn:disabled{opacity:.5;cursor:default}
+.btn.danger{color:var(--err);border-color:#e2c3c3}
+header.top{position:sticky;top:0;z-index:20;background:rgba(244,242,236,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+header.top .in{max-width:1180px;margin:auto;display:flex;align-items:center;gap:12px;padding:10px 16px;min-height:60px}
+.brand{font-family:var(--f-d);font-size:22px;text-decoration:none;color:var(--ink);display:flex;align-items:center;gap:8px}
+.brand i{font-style:normal;color:var(--gold)}
+.sp{flex:1}
+main{max-width:1180px;margin:auto;padding:20px 16px 120px}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:22px}
+.stack{display:flex;flex-direction:column;gap:16px}
+.row{display:flex;gap:12px;flex-wrap:wrap}
+.row>*{flex:1 1 180px}
+label.f{display:flex;flex-direction:column;gap:6px;font-size:14px;color:var(--muted)}
+label.f>span b{color:var(--ink);font-weight:500}
+input[type=text],input[type=email],input[type=password],input[type=date],input[type=time],input[type=url],input[type=tel],input[type=number],textarea,select{
+  width:100%;border:1px solid var(--line);background:#fff;border-radius:12px;padding:13px 14px;font-size:16px;color:var(--ink);outline:none;transition:.15s}
+input:focus,textarea:focus,select:focus{border-color:var(--accent-2);box-shadow:0 0 0 3px rgba(95,116,100,.15)}
+textarea{min-height:96px;resize:vertical}
+.msg{padding:12px 14px;border-radius:12px;font-size:15px}
+.msg.err{background:#f8e9e7;color:var(--err)}.msg.ok{background:#e8f1e8;color:var(--ok)}.msg.info{background:#efece3}
+/* Auth */
+.auth{max-width:420px;margin:30px auto}
+.tabs{display:flex;background:#ebe7dc;border-radius:999px;padding:4px}
+.tabs button{flex:1;border:0;background:transparent;border-radius:999px;padding:10px;cursor:pointer;color:var(--muted)}
+.tabs button[aria-selected=true]{background:#fff;color:var(--ink);box-shadow:0 1px 3px rgba(0,0,0,.08)}
+/* Dashboard */
+.cards{display:grid;gap:16px;grid-template-columns:repeat(auto-fill,minmax(280px,1fr))}
+.kcard{background:var(--card);border:1px solid var(--line);border-radius:var(--r);overflow:hidden;display:flex;flex-direction:column}
+.kcard .thumb{height:140px;display:grid;place-items:center;position:relative;background-size:cover;background-position:center}
+.kcard .thumb .nm{font-family:var(--f-d);font-size:28px;text-align:center;padding:0 12px;text-shadow:0 1px 8px rgba(0,0,0,.15)}
+.kcard .body{padding:16px;display:flex;flex-direction:column;gap:12px;flex:1}
+.stats{display:flex;gap:8px;flex-wrap:wrap}
+.stat{background:#f1eee6;border-radius:10px;padding:6px 10px;font-size:13px}
+.stat b{font-size:16px}
+.new{border:2px dashed var(--line);background:transparent;border-radius:var(--r);min-height:240px;display:grid;place-items:center;cursor:pointer;color:var(--accent);font-size:18px}
+.new:hover{border-color:var(--accent-2);background:#fbfaf5}
+.new .plus{font-size:46px;font-family:var(--f-d);line-height:1}
+/* Editor */
+.ed{display:grid;gap:24px;grid-template-columns:minmax(0,1fr)}
+.ed>*{min-width:0}
+body{overflow-x:hidden}
+@media(min-width:1000px){.ed{grid-template-columns:minmax(0,1fr) 400px}.pv-float{display:none!important}}
+.steps{position:relative;display:flex;gap:6px;overflow-x:auto;padding-bottom:4px;scrollbar-width:none;margin:-4px -16px 14px;padding-inline:16px}
+.steps::-webkit-scrollbar{display:none}
+.steps button{flex:none;border:1px solid var(--line);background:#fff;border-radius:999px;padding:8px 14px;font-size:14px;cursor:pointer;color:var(--muted);white-space:nowrap}
+.steps button[aria-current=step]{background:var(--accent);border-color:var(--accent);color:#fff}
+.steps button.done{color:var(--ink)}
+.steps button.done::before{content:"✓ ";color:var(--ok)}
+.steps button[aria-current=step].done::before{color:#cfe3cf}
+.step-h{display:flex;flex-direction:column;gap:4px;margin-bottom:6px}
+.nav{position:sticky;bottom:0;display:flex;gap:10px;padding:12px 0 calc(12px + env(safe-area-inset-bottom));background:linear-gradient(transparent,var(--bg) 30%);margin-top:8px}
+.nav .btn{flex:1;white-space:nowrap}
+.nav #back{flex:0 0 32%}
+.designs{display:grid;gap:12px;grid-template-columns:repeat(2,1fr)}
+@media(min-width:620px){.designs{grid-template-columns:repeat(3,1fr)}}
+.design{border:2px solid transparent;border-radius:14px;padding:0;background:none;cursor:pointer;text-align:left;display:flex;flex-direction:column;gap:6px}
+.design .sw{aspect-ratio:3/4;border-radius:12px;position:relative;overflow:hidden;display:grid;place-items:center;box-shadow:0 1px 2px rgba(0,0,0,.08),inset 0 0 0 1px rgba(0,0,0,.05)}
+.design .sw .mono{font-family:var(--f-d);font-size:30px;font-style:italic;z-index:2}
+.design .sw .lbl{position:absolute;bottom:10px;left:0;right:0;text-align:center;font-size:10px;letter-spacing:.18em;text-transform:uppercase;opacity:.75;z-index:2}
+.design .sw svg{position:absolute;inset:0;width:100%;height:100%}
+.design .t{font-size:15px;padding:0 4px}.design .s{font-size:12px;color:var(--muted);padding:0 4px 4px}
+.design[aria-pressed=true]{border-color:var(--accent)}
+.design[aria-pressed=true] .sw::after{content:"✓";position:absolute;top:8px;right:8px;width:26px;height:26px;border-radius:50%;background:var(--accent);color:#fff;display:grid;place-items:center;font-size:14px;z-index:3}
+details.more{border:1px solid var(--line);border-radius:12px;padding:0 14px;background:#fff}
+details.more summary{cursor:pointer;padding:14px 0;font-weight:500;list-style:none;display:flex;justify-content:space-between}
+details.more summary::after{content:"+";font-size:20px;color:var(--muted)}
+details.more[open] summary::after{content:"−"}
+details.more>div{padding-bottom:16px}
+.chips{display:flex;gap:8px;flex-wrap:wrap}
+.chip{border:1px solid var(--line);background:#fff;border-radius:999px;padding:8px 14px;cursor:pointer;font-size:14px}
+.chip[aria-pressed=true]{background:var(--accent);color:#fff;border-color:var(--accent)}
+.list-item{border:1px solid var(--line);border-radius:12px;padding:14px;background:#fff;display:flex;flex-direction:column;gap:10px;position:relative}
+.list-item .x{position:absolute;top:6px;right:6px;border:0;background:none;font-size:20px;color:var(--muted);cursor:pointer;width:36px;height:36px;border-radius:50%}
+.list-item .x:hover{background:#f3efe6}
+.add{border:1px dashed var(--line);background:none;border-radius:12px;padding:12px;cursor:pointer;color:var(--accent)}
+.drop{border:2px dashed var(--line);border-radius:14px;padding:22px;text-align:center;cursor:pointer;background:#fff;display:flex;flex-direction:column;gap:6px;align-items:center}
+.drop:hover{border-color:var(--accent-2)}
+.drop input{display:none}
+.cover-prev{width:100%;aspect-ratio:4/3;border-radius:12px;background:#ece8dd center/cover no-repeat;position:relative}
+.gal{display:grid;grid-template-columns:repeat(auto-fill,minmax(92px,1fr));gap:8px}
+.gal .g{aspect-ratio:1;border-radius:10px;background:#ece8dd center/cover;position:relative}
+.gal .g button,.cover-prev button{position:absolute;top:4px;right:4px;width:30px;height:30px;border-radius:50%;border:0;background:rgba(0,0,0,.55);color:#fff;cursor:pointer}
+.bar{height:6px;background:#e6e1d4;border-radius:9px;overflow:hidden}.bar i{display:block;height:100%;background:var(--accent-2);width:0;transition:width .2s}
+/* Vorschau */
+.pv-side{position:sticky;top:76px;align-self:start;display:none}
+@media(min-width:1000px){.pv-side{display:block}}
+.phone{width:100%;max-width:380px;margin:auto;aspect-ratio:9/19;border-radius:38px;padding:10px;background:#1d221f;box-shadow:0 20px 50px rgba(0,0,0,.18)}
+.phone iframe{width:100%;height:100%;border:0;border-radius:30px;background:#fff}
+.pv-float{position:fixed;right:16px;bottom:calc(90px + env(safe-area-inset-bottom));z-index:30;box-shadow:0 6px 20px rgba(0,0,0,.2)}
+.overlay{position:fixed;inset:0;z-index:50;background:rgba(20,26,22,.85);display:flex;flex-direction:column}
+.overlay .bar2{display:flex;justify-content:space-between;align-items:center;padding:10px 14px;color:#fff}
+.overlay iframe{flex:1;border:0;background:#fff;width:100%}
+.overlay .btn{color:#fff;border-color:rgba(255,255,255,.5)}
+/* Fertig */
+.done-box{text-align:center;align-items:center}
+.linkbox{display:flex;gap:8px;width:100%;max-width:560px}
+.linkbox input{flex:1;font-size:14px}
+.big-ok{width:72px;height:72px;border-radius:50%;background:#e4efe3;color:var(--ok);display:grid;place-items:center;font-size:34px}
+/* Antworten */
+table{width:100%;border-collapse:collapse;font-size:15px}
+th,td{text-align:left;padding:10px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-weight:500;color:var(--muted);font-size:13px}
+.pill{display:inline-block;padding:2px 10px;border-radius:999px;font-size:13px}
+@media(max-width:640px){
+  table,thead,tbody,tr,td{display:block}thead{display:none}
+  tr{border-bottom:1px solid var(--line);padding:10px 0;position:relative}
+  td{border:0;padding:3px 40px 3px 0}
+  td:last-child{position:absolute;top:6px;right:0;padding:0}
+}
+.pill.y{background:#e4efe3;color:var(--ok)}.pill.n{background:#f5e6e4;color:var(--err)}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(120px);background:var(--ink);color:#fff;padding:12px 18px;border-radius:999px;z-index:99;transition:.25s;font-size:15px;max-width:90vw}
+.toast.on{transform:translateX(-50%) translateY(0)}
+.spinner{width:22px;height:22px;border:2px solid rgba(0,0,0,.15);border-top-color:var(--accent);border-radius:50%;animation:sp 1s linear infinite;display:inline-block}
+@keyframes sp{to{transform:rotate(360deg)}}
+.center{display:grid;place-items:center;min-height:50vh}
+</style>
+
+<header class="top"><div class="in">
+  <a class="brand" href="start.html"><i>✦</i> Einladung</a><span class="sp"></span>
+  <button class="btn small ghost" id="hdrCards" hidden>Meine Karten</button>
+  <button class="btn small" id="hdrAcc" hidden>Konto</button>
+</div></header>
+<main id="main"><div class="center"><span class="spinner"></span></div></main>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script type="module">
+import { createClient } from "https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/+esm";
+
+const BE = JSON.parse(document.getElementById("backend").textContent) || {};
+const SITE = BE.site || new URL(".", location.href).href;
+const sb = BE.url ? createClient(BE.url, BE.key, { db: { schema: "hochzeit" }, auth: { persistSession: true, detectSessionInUrl: true, flowType: "implicit" } }) : null;
+
+const $ = (s, r = document) => r.querySelector(s);
+const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const main = $("#main");
+const toast = (t, ms = 2600) => { const el = $("#toast"); el.textContent = t; el.classList.add("on"); clearTimeout(toast.t); toast.t = setTimeout(() => el.classList.remove("on"), ms); };
+const store = { get(k){ try { return JSON.parse(localStorage.getItem(k)); } catch { return null; } }, set(k,v){ try { v == null ? localStorage.removeItem(k) : localStorage.setItem(k, JSON.stringify(v)); } catch {} } };
+const linkOf = tok => SITE + "#" + tok;
+const fmtDate = d => { try { return new Intl.DateTimeFormat("de-DE", {day:"numeric", month:"long", year:"numeric"}).format(new Date(d)); } catch { return ""; } };
+const ERR = e => {
+  const m = String(e?.message || e || "");
+  if (/Invalid login/i.test(m)) return "E-Mail oder Passwort stimmt nicht.";
+  if (/Email not confirmed/i.test(m)) return "Bitte bestätige zuerst deine E-Mail-Adresse (Link in deinem Postfach).";
+  if (/already registered|already been registered/i.test(m)) return "Für diese E-Mail gibt es schon ein Konto. Bitte melde dich an.";
+  if (/Password should be at least/i.test(m)) return "Das Passwort muss mindestens 6 Zeichen haben.";
+  if (/rate limit|too many/i.test(m)) return "Zu viele Versuche. Bitte warte kurz und versuche es erneut.";
+  if (/not signed in|JWT/i.test(m)) return "Du bist nicht mehr angemeldet. Bitte melde dich erneut an.";
+  if (/limit/i.test(m)) return "Du hast die Höchstzahl an Karten erreicht.";
+  if (/invalid email/i.test(m)) return "Bitte prüfe die E-Mail-Adresse für Benachrichtigungen.";
+  if (/Failed to fetch|NetworkError/i.test(m)) return "Keine Verbindung. Bitte prüfe dein Internet.";
+  return "Das hat nicht geklappt: " + m;
+};
+
+/* ================= Muster (Designs) ================= */
+const SKINS = {
+  salbei:{bg:"#f2f1ec", ink:"#2b3a31", acc:"#71886f", gold:"#ad8a45", bloom:"#ead2c9"},
+  nacht:{bg:"#142019", ink:"#f1e8d2", acc:"#5d7d66", gold:"#d6b46a", bloom:"#e0c99d"},
+  rose:{bg:"#f6eeec", ink:"#43292f", acc:"#7f957c", gold:"#b0895a", bloom:"#eab8bd"},
+  sand:{bg:"#f1ebe0", ink:"#2f2a23", acc:"#878468", gold:"#a3803c", bloom:"#ead6b3"}
+};
+const DESIGNS = [
+  {id:"garten",   name:"Salbei-Garten",   sub:"Kuvert · Blütenblätter", style:{opener:"kuvert", skin:"salbei", effect:"blaetter"}},
+  {id:"klassik",  name:"Klassik",         sub:"Klappkarte · Goldstaub",  style:{opener:"gate",   skin:"salbei", effect:"gold"}},
+  {id:"romantik", name:"Rosé-Romantik",   sub:"Wachssiegel · Blüten",    style:{opener:"seal",   skin:"rose",   effect:"blaetter"}},
+  {id:"nachtgold",name:"Nachtgold",       sub:"Samt & Gold · Goldstaub", style:{opener:"velvet", skin:"nacht",  effect:"gold"}},
+  {id:"leinen",   name:"Sand & Leinen",   sub:"Kuvert · Goldstaub",      style:{opener:"kuvert", skin:"sand",   effect:"gold"}},
+  {id:"rosenbrief",name:"Rosenbrief",     sub:"Kuvert · Blütenblätter",  style:{opener:"kuvert", skin:"rose",   effect:"blaetter"}},
+  {id:"mitternacht",name:"Mitternacht",   sub:"Klappkarte · Blüten",     style:{opener:"gate",   skin:"nacht",  effect:"blaetter"}},
+  {id:"pur",      name:"Pur & Edel",      sub:"Wachssiegel · ruhig",     style:{opener:"seal",   skin:"sand",   effect:"aus"}},
+  {id:"samtrose", name:"Samt & Rosé",     sub:"Samt & Gold · Blüten",    style:{opener:"velvet", skin:"rose",   effect:"blaetter"}}
+];
+const OPENERS = [["kuvert","Kuvert"],["gate","Klappkarte"],["seal","Wachssiegel"],["velvet","Samt & Gold"]];
+const SKINLIST = [["salbei","Salbei"],["nacht","Nachtgrün"],["rose","Rosé"],["sand","Sand"]];
+const EFFECTS = [["blaetter","Blütenblätter"],["gold","Goldstaub"],["aus","Ohne"]];
+const swatch = (st, mono) => {
+  const k = SKINS[st.skin] || SKINS.salbei;
+  const shape = st.opener === "gate"
+    ? `<rect x="0" y="0" width="50%" height="100%" fill="${k.bg}" stroke="${k.gold}" stroke-opacity=".5"/><rect x="50%" y="0" width="50%" height="100%" fill="${k.bg}" stroke="${k.gold}" stroke-opacity=".5"/>`
+    : st.opener === "velvet"
+    ? `<rect width="100%" height="100%" fill="${k.ink}" fill-opacity=".14"/><polygon points="0,0 100,0 50,55" fill="${k.gold}" fill-opacity=".25" transform="scale(1.2 1)"/>`
+    : `<polygon points="0,0 120,0 60,62" fill="${k.ink}" fill-opacity=".07" stroke="${k.gold}" stroke-opacity=".5"/>`;
+  const seal = st.opener === "gate" ? "" : `<circle cx="60" cy="${st.opener==="kuvert"?62:58}" r="13" fill="${st.skin==="nacht"?k.gold:"#7a2e3a"}" fill-opacity=".9"/>`;
+  const leaves = `<g fill="${k.acc}" fill-opacity=".85"><ellipse cx="14" cy="140" rx="10" ry="4" transform="rotate(-35 14 140)"/><ellipse cx="24" cy="150" rx="11" ry="4" transform="rotate(-10 24 150)"/><circle cx="18" cy="150" r="5" fill="${k.bloom}"/>
+    <ellipse cx="106" cy="20" rx="10" ry="4" transform="rotate(145 106 20)"/><ellipse cx="96" cy="12" rx="11" ry="4" transform="rotate(170 96 12)"/><circle cx="102" cy="12" r="5" fill="${k.bloom}"/></g>`;
+  const fx = st.effect === "gold" ? `<g fill="${k.gold}">${[[30,40],[88,60],[70,110],[40,95],[95,130],[20,70]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="1.4"/>`).join("")}</g>`
+    : st.effect === "blaetter" ? `<g fill="${k.bloom}">${[[30,40],[88,70],[70,115],[45,90]].map(([x,y])=>`<ellipse cx="${x}" cy="${y}" rx="3" ry="1.6" transform="rotate(30 ${x} ${y})"/>`).join("")}</g>` : "";
+  return `<div class="sw" style="background:${k.bg};color:${k.ink}"><svg viewBox="0 0 120 160" preserveAspectRatio="none">${shape}${leaves}${fx}${seal}</svg>
+    <span class="mono" style="margin-top:44px">${esc(mono || "A & B")}</span><span class="lbl">${OPENERS.find(o=>o[0]===st.opener)?.[1]||""}</span></div>`;
+};
+
+/* ================= Standard-Karte ================= */
+const blankCard = () => ({
+  lang: "de",
+  designId: "garten", style: {...DESIGNS[0].style},
+  a: "", b: "", date: "", time: "15:00",
+  headline: "Wir heiraten",
+  intro: "Wir sagen Ja! Feiert diesen besonderen Tag mit uns, mit Musik, gutem Essen und allen Menschen, die uns wichtig sind.",
+  cover: "", gallery: [], video: "",
+  schedule: [{time:"15:00", title:"Trauung", place:""}, {time:"16:30", title:"Sektempfang", place:""}, {time:"18:30", title:"Abendessen", place:""}, {time:"21:00", title:"Party", place:""}],
+  venues: [{label:"Trauung", name:"", address:"", note:""}],
+  dresscode: "", colors: [], giftText: "", holder: "", iban: "", giftLink: "",
+  hotels: [], contactName: "", contactPhone: "",
+  deadline: "", maxPersons: 4, notify: ""
+});
+const TXT = {
+  de:{headline:"Wir heiraten", intro:"Wir sagen Ja! Feiert diesen besonderen Tag mit uns, mit Musik, gutem Essen und allen Menschen, die uns wichtig sind."},
+  tr:{headline:"Evleniyoruz", intro:"Evet diyoruz! Bu özel günü müzikle, güzel yemeklerle ve sevdiklerimizle birlikte kutlamak istiyoruz."}
+};
+/* Formular -> Einladungs-Konfiguration (Format von einladung.html) */
+const toConfig = k => {
+  const L = s => s ? {[k.lang]: s} : undefined;
+  let date = "";
+  if (k.date) { const d = new Date(`${k.date}T${k.time || "15:00"}:00`); if (!isNaN(d)) date = d.toISOString(); }
+  const initials = `${(k.a||"")[0]||""}&${(k.b||"")[0]||""}`;
+  return {
+    defaultLang: k.lang,
+    couple: {a: k.a.trim(), b: k.b.trim(), initials},
+    date,
+    headline: L(k.headline) || {},
+    intro: L(k.intro) || {},
+    photos: {cover: k.cover || "", gallery: k.gallery || []},
+    video: {url: k.video || ""},
+    schedule: k.schedule.filter(s => s.title || s.time).map(s => ({time: s.time, title: L(s.title) || {}, place: L(s.place) || {}})),
+    venues: k.venues.filter(v => v.name || v.address).map(v => ({label: L(v.label) || {}, name: v.name, address: v.address, note: L(v.note)})),
+    dresscode: {text: L(k.dresscode) || {}, colors: k.colors || []},
+    gifts: {text: L(k.giftText) || {}, holder: k.holder, iban: k.iban, link: k.giftLink},
+    hotels: k.hotels.filter(h => h.name).map(h => ({name: h.name, note: L(h.note) || {}, link: h.link})),
+    rsvp: {deadline: k.deadline || "", maxPersons: +k.maxPersons || 4, endpoint: ""},
+    music: {src: ""},
+    contact: {name: k.contactName, phone: k.contactPhone},
+    style: {...k.style},
+    meta: {designId: k.designId, time: k.time}
+  };
+};
+const fromConfig = (c, notify) => {
+  const lang = c.defaultLang === "tr" ? "tr" : "de";
+  const L = o => (o && typeof o === "object") ? (o[lang] || o.de || Object.values(o)[0] || "") : (o ?? "");
+  let date = "", time = c.meta?.time || "15:00";
+  if (c.date) { const d = new Date(c.date); if (!isNaN(d)) { const p = n => String(n).padStart(2, "0"); date = `${d.getFullYear()}-${p(d.getMonth()+1)}-${p(d.getDate())}`; time = `${p(d.getHours())}:${p(d.getMinutes())}`; } }
+  return {
+    lang, designId: c.meta?.designId || "", style: {...DESIGNS[0].style, ...(c.style || {})},
+    a: c.couple?.a || "", b: c.couple?.b || "", date, time,
+    headline: L(c.headline), intro: L(c.intro),
+    cover: c.photos?.cover || "", gallery: c.photos?.gallery || [], video: c.video?.url || "",
+    schedule: (c.schedule || []).map(s => ({time: s.time || "", title: L(s.title), place: L(s.place)})),
+    venues: (c.venues || []).map(v => ({label: L(v.label), name: v.name || "", address: v.address || "", note: L(v.note)})),
+    dresscode: L(c.dresscode?.text), colors: c.dresscode?.colors || [],
+    giftText: L(c.gifts?.text), holder: c.gifts?.holder || "", iban: c.gifts?.iban || "", giftLink: c.gifts?.link || "",
+    hotels: (c.hotels || []).map(h => ({name: h.name || "", note: L(h.note), link: h.link || ""})),
+    contactName: c.contact?.name || "", contactPhone: c.contact?.phone || "",
+    deadline: c.rsvp?.deadline || "", maxPersons: c.rsvp?.maxPersons || 4, notify: notify || ""
+  };
+};
+
+/* ================= Zustand & Navigation ================= */
+let session = null, user = null;
+const nav = {
+  set(h){ if (location.hash !== h) history.pushState(null, "", h || location.pathname); route(); }
+};
+addEventListener("popstate", route);
+$("#hdrCards").onclick = () => nav.set("#karten");
+$("#hdrAcc").onclick = () => nav.set("#konto");
+
+async function route(){
+  const h = location.hash;
+  $("#hdrCards").hidden = $("#hdrAcc").hidden = !user;
+  if (!sb) { main.innerHTML = `<div class="panel">Backend nicht konfiguriert.</div>`; return; }
+  if (recovery) return viewNewPassword();
+  if (!user) return viewAuth(/registrieren|neu/.test(h) ? "up" : "in");
+  if (h.startsWith("#bearbeiten/")) return viewEditor(h.split("/")[1]);
+  if (h === "#neu") return viewEditor(null);
+  if (h.startsWith("#antworten/")) return viewRsvps(h.split("/")[1]);
+  if (h.startsWith("#fertig/")) return viewDone(h.split("/")[1]);
+  if (h === "#konto") return viewAccount();
+  return viewCards();
+}
+
+/* ================= Anmelden / Registrieren ================= */
+function viewAuth(mode){
+  document.title = mode === "up" ? "Kostenlos registrieren" : "Anmelden";
+  main.innerHTML = `<div class="auth stack">
+    <div class="stack" style="text-align:center;gap:8px"><h1>${mode === "up" ? "Deine Einladung, kostenlos" : "Willkommen zurück"}</h1>
+      <p class="muted">${mode === "up" ? "Konto anlegen, Design wählen, Link per WhatsApp verschicken." : "Melde dich an, um deine Karten zu bearbeiten."}</p></div>
+    <div class="panel stack">
+      <div class="tabs" role="tablist"><button role="tab" data-m="up" aria-selected="${mode==="up"}">Registrieren</button><button role="tab" data-m="in" aria-selected="${mode==="in"}">Anmelden</button></div>
+      <form id="af" class="stack" novalidate>
+        <label class="f"><span><b>E-Mail</b></span><input type="email" id="em" autocomplete="email" inputmode="email" required></label>
+        <label class="f"><span><b>Passwort</b> ${mode==="up"?"(mind. 6 Zeichen)":""}</span><input type="password" id="pw" autocomplete="${mode==="up"?"new-password":"current-password"}" minlength="6" required></label>
+        ${mode==="up"?`<label class="small muted" style="display:flex;gap:10px;align-items:flex-start"><input type="checkbox" id="agree" style="margin-top:4px"> <span>Ich bin einverstanden, dass meine E-Mail-Adresse für mein Konto und Benachrichtigungen über Zu-/Absagen genutzt wird.</span></label>`:""}
+        <div id="am" class="msg" hidden></div>
+        <button class="btn solid" type="submit">${mode === "up" ? "Kostenlos registrieren" : "Anmelden"}</button>
+        ${mode==="in"?`<button class="btn ghost small" type="button" id="forgot">Passwort vergessen?</button>`:""}
+      </form>
+    </div></div>`;
+  $$("[data-m]").forEach(b => b.onclick = () => { history.replaceState(null, "", b.dataset.m === "up" ? "#registrieren" : "#anmelden"); viewAuth(b.dataset.m); });
+  const msg = (t, cls = "err") => { const m = $("#am"); m.className = "msg " + cls; m.textContent = t; m.hidden = !t; };
+  $("#af").onsubmit = async e => {
+    e.preventDefault(); msg("");
+    const email = $("#em").value.trim(), password = $("#pw").value;
+    if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) return msg("Bitte gib eine gültige E-Mail-Adresse ein.");
+    if (password.length < 6) return msg("Das Passwort muss mindestens 6 Zeichen haben.");
+    if (mode === "up" && !$("#agree").checked) return msg("Bitte bestätige das Häkchen.");
+    const btn = e.submitter || $("#af [type=submit]"); btn.disabled = true;
+    try {
+      if (mode === "up") {
+        const { data, error } = await sb.auth.signUp({ email, password, options: { emailRedirectTo: SITE + "app.html" } });
+        if (error) throw error;
+        if (data.user && data.user.identities && data.user.identities.length === 0) throw new Error("already registered");
+        if (!data.session) { msg("Fast geschafft! Wir haben dir eine E-Mail geschickt. Klicke auf den Link darin, dann geht es los.", "ok"); btn.disabled = false; return; }
+      } else {
+        const { error } = await sb.auth.signInWithPassword({ email, password });
+        if (error) throw error;
+      }
+    } catch (er) { msg(ERR(er)); btn.disabled = false; }
+  };
+  const fg = $("#forgot");
+  if (fg) fg.onclick = async () => {
+    const email = $("#em").value.trim();
+    if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) return msg("Gib oben deine E-Mail ein, dann schicken wir dir einen Link.");
+    const { error } = await sb.auth.resetPasswordForEmail(email, { redirectTo: SITE + "app.html" });
+    msg(error ? ERR(error) : "Wenn ein Konto existiert, ist ein Link zum Zurücksetzen unterwegs.", error ? "err" : "ok");
+  };
+}
+let recovery = false;
+function viewNewPassword(){
+  main.innerHTML = `<div class="auth stack"><h1 style="text-align:center">Neues Passwort</h1><form class="panel stack" id="npf">
+    <label class="f"><span><b>Neues Passwort</b> (mind. 6 Zeichen)</span><input type="password" id="np" autocomplete="new-password"></label>
+    <div id="nm" class="msg err" hidden></div><button class="btn solid">Speichern</button></form></div>`;
+  $("#npf").onsubmit = async e => {
+    e.preventDefault();
+    const { error } = await sb.auth.updateUser({ password: $("#np").value });
+    if (error) { $("#nm").textContent = ERR(error); $("#nm").hidden = false; return; }
+    recovery = false; toast("Passwort geändert"); nav.set("#karten");
+  };
+}
+
+/* ================= Meine Karten ================= */
+async function viewCards(){
+  document.title = "Meine Karten";
+  main.innerHTML = `<div class="stack"><div class="stack" style="gap:4px"><h1>Meine Karten</h1><p class="muted">Erstelle eine Einladung und teile den Link per WhatsApp.</p></div>
+    <div class="cards" id="cl"><div class="center" style="min-height:200px"><span class="spinner"></span></div></div></div>`;
+  let cards = [];
+  try { const { data, error } = await sb.rpc("my_cards"); if (error) throw error; cards = data || []; }
+  catch (e) { $("#cl").innerHTML = `<div class="msg err">${esc(ERR(e))}</div>`; return; }
+  const draft = store.get("draft:new");
+  $("#cl").innerHTML = `<button class="new" id="nw"><div class="stack" style="align-items:center;gap:6px"><span class="plus">+</span>${draft ? "Entwurf fortsetzen" : "Neue Karte erstellen"}<span class="small muted">Dauert ca. 5 Minuten</span></div></button>` +
+    cards.map(c => {
+      const k = SKINS[c.style?.skin] || SKINS.salbei;
+      const bg = c.cover ? `background-image:linear-gradient(rgba(0,0,0,.25),rgba(0,0,0,.25)),url('${esc(c.cover)}');color:#fff` : `background:${k.bg};color:${k.ink}`;
+      return `<article class="kcard"><div class="thumb" style="${bg}"><div class="nm">${esc(c.couple?.a || "?")} &amp; ${esc(c.couple?.b || "?")}</div></div>
+      <div class="body"><div class="muted small">${c.date ? esc(fmtDate(c.date)) : "Datum offen"}</div>
+        <div class="stats"><span class="stat">Geöffnet <b>${c.opens}</b></span><span class="stat">Zusagen <b>${c.yes}</b></span><span class="stat">Personen <b>${c.persons}</b></span><span class="stat">Absagen <b>${c.no}</b></span></div>
+        <div class="row" style="gap:8px">
+          <button class="btn small solid" data-share="${esc(c.token)}" data-names="${esc((c.couple?.a||"")+" & "+(c.couple?.b||""))}">Link teilen</button>
+          <button class="btn small" data-edit="${esc(c.id)}">Bearbeiten</button>
+          <button class="btn small" data-rs="${esc(c.id)}">Antworten</button>
+        </div></div></article>`; }).join("");
+  $("#nw").onclick = () => nav.set("#neu");
+  $$("[data-edit]").forEach(b => b.onclick = () => nav.set("#bearbeiten/" + b.dataset.edit));
+  $$("[data-rs]").forEach(b => b.onclick = () => nav.set("#antworten/" + b.dataset.rs));
+  $$("[data-share]").forEach(b => b.onclick = () => share(b.dataset.share, b.dataset.names));
+}
+async function share(tok, names){
+  const url = linkOf(tok), text = `Wir heiraten! 💍 Hier ist unsere Einladung: ${url}`;
+  if (navigator.share) { try { await navigator.share({ title: names, text: `Wir heiraten! 💍 Hier ist unsere Einladung:`, url }); return; } catch (e) { if (e.name === "AbortError") return; } }
+  open("https://wa.me/?text=" + encodeURIComponent(text), "_blank", "noopener");
+}
+async function copy(t){ try { await navigator.clipboard.writeText(t); toast("Link kopiert"); } catch { prompt("Link kopieren:", t); } }
+
+/* ================= Editor (Assistent) ================= */
+const STEPS = [
+  {id:"design", t:"Design"}, {id:"namen", t:"Namen & Datum"}, {id:"fotos", t:"Fotos"},
+  {id:"ablauf", t:"Ablauf & Orte"}, {id:"mehr", t:"Weitere Infos"}, {id:"zusage", t:"Zusagen"}
+];
+let K = null, cardId = null, cardTok = null, step = 0, dirty = false, visited = new Set();
+async function viewEditor(id){
+  cardId = id; cardTok = null; step = 0; dirty = false; visited = new Set([0]);
+  main.innerHTML = `<div class="center"><span class="spinner"></span></div>`;
+  if (id) {
+    const { data, error } = await sb.rpc("my_card", { p_id: id });
+    if (error) { main.innerHTML = `<div class="msg err">${esc(ERR(error))}</div>`; return; }
+    K = fromConfig(data.config, data.notify_email); cardTok = data.token; STEPS.forEach((_, i) => visited.add(i));
+  } else {
+    K = Object.assign(blankCard(), store.get("draft:new") || {});
+    if (!K.notify) K.notify = user.email || "";
+  }
+  document.title = id ? "Karte bearbeiten" : "Neue Karte";
+  main.innerHTML = `<div class="ed"><div>
+      <nav class="steps" id="steps" aria-label="Schritte"></nav>
+      <div class="panel stack" id="pane"></div>
+      <div class="nav"><button class="btn" id="back">Zurück</button><button class="btn solid" id="next">Weiter</button></div>
+    </div>
+    <aside class="pv-side"><div class="stack" style="gap:10px"><div class="row" style="align-items:center"><b style="flex:none">Live-Vorschau</b><span class="sp"></span>
+      <button class="btn small ghost" id="pvOpen" style="flex:none">Mit Öffnung ansehen</button></div>
+      <div class="phone"><iframe id="pvf" title="Vorschau" src="about:blank"></iframe></div></div></aside>
+    </div>
+    <button class="btn solid pv-float" id="pvFloat">👁 Vorschau</button>`;
+  $("#back").onclick = () => step > 0 ? go(step - 1) : leave();
+  $("#next").onclick = () => step < STEPS.length - 1 ? go(step + 1) : finish();
+  $("#pvFloat").onclick = () => previewOverlay();
+  $("#pvOpen").onclick = () => previewOverlay();
+  go(0, true);
+  pushPreview(true);
+}
+function leave(){
+  if (dirty && cardId && !confirm("Ungespeicherte Änderungen verwerfen?")) return;
+  nav.set("#karten");
+}
+function validate(i){
+  if (STEPS[i].id === "namen") {
+    if (!K.a.trim() || !K.b.trim()) return "Bitte gebt beide Vornamen ein.";
+    if (!K.date) return "Bitte wählt euer Hochzeitsdatum.";
+  }
+  if (STEPS[i].id === "zusage" && K.notify && !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(K.notify)) return "Bitte prüft die E-Mail-Adresse.";
+  return "";
+}
+function go(i, first){
+  if (!first && i > step) { const v = validate(step); if (v) { toast(v, 3500); return; } }
+  step = i; visited.add(i);
+  $("#steps").innerHTML = STEPS.map((s, n) => `<button type="button" data-s="${n}" ${n===step?'aria-current="step"':""} class="${visited.has(n)&&n!==step&&!validate(n)?"done":""}">${n+1}. ${s.t}</button>`).join("");
+  $$("#steps [data-s]").forEach(b => b.onclick = () => { const n = +b.dataset.s; if (n > step) { for (let j = step; j < n; j++) { const v = validate(j); if (v) { toast(v, 3500); return go(j); } } } go(n); });
+  const cur = $("#steps [aria-current]"), sn = $("#steps");
+  sn.scrollTo({left: cur.offsetLeft - (sn.clientWidth - cur.offsetWidth) / 2, behavior: first ? "auto" : "smooth"});
+  $("#back").textContent = step === 0 ? (cardId ? "Abbrechen" : "Meine Karten") : "Zurück";
+  $("#next").textContent = step === STEPS.length - 1 ? (cardId ? "Speichern" : "Fertig: Link erhalten") : "Weiter";
+  PANES[STEPS[step].id]($("#pane"));
+  if (!first) scrollTo({top: 0, behavior: "smooth"});
+}
+const changed = () => { dirty = true; if (!cardId) store.set("draft:new", K); pushPreview(); };
+/* Formular-Bindung: data-k="feld" */
+function bind(root){
+  $$("[data-k]", root).forEach(el => {
+    el.value = K[el.dataset.k] ?? "";
+    el.addEventListener("input", () => { K[el.dataset.k] = el.type === "number" ? +el.value : el.value; changed(); });
+  });
+}
+const field = (k, label, opts = {}) => `<label class="f"><span><b>${label}</b>${opts.hint?` <span class="small">${opts.hint}</span>`:""}</span>${
+  opts.area ? `<textarea data-k="${k}" placeholder="${esc(opts.ph||"")}" maxlength="${opts.max||1500}"></textarea>`
+  : `<input type="${opts.type||"text"}" data-k="${k}" placeholder="${esc(opts.ph||"")}" ${opts.attrs||""} maxlength="${opts.max||200}">`}</label>`;
+/* Wiederholbare Listen */
+function listEditor(root, key, fields, addLabel, empty){
+  const draw = () => {
+    root.innerHTML = K[key].map((it, i) => `<div class="list-item"><button type="button" class="x" data-del="${i}" aria-label="Entfernen">×</button>
+      <div class="row">${fields.map(f => `<label class="f" style="flex:${f.flex||"1 1 160px"}"><span>${f.label}</span><input type="${f.type||"text"}" data-i="${i}" data-f="${f.k}" value="${esc(it[f.k]||"")}" placeholder="${esc(f.ph||"")}" maxlength="200"></label>`).join("")}</div></div>`).join("")
+      + `<button type="button" class="add" data-add>+ ${addLabel}</button>`;
+    $$("[data-f]", root).forEach(inp => inp.oninput = () => { K[key][+inp.dataset.i][inp.dataset.f] = inp.value; changed(); });
+    $$("[data-del]", root).forEach(b => b.onclick = () => { K[key].splice(+b.dataset.del, 1); changed(); draw(); });
+    $("[data-add]", root).onclick = () => { K[key].push({...empty}); changed(); draw(); $$("[data-f]", root).slice(-fields.length)[0]?.focus(); };
+  };
+  draw();
+}
+
+const PANES = {
+  design(p){
+    p.innerHTML = `<div class="step-h"><h2>Wählt euer Design</h2><p class="muted">Tippt ein Muster an. Rechts bzw. über „Vorschau“ seht ihr es sofort. Alles lässt sich später ändern.</p></div>
+      <div class="designs" id="dg"></div>
+      <details class="more"><summary>Selbst kombinieren</summary><div class="stack">
+        <div><div class="small muted" style="margin-bottom:6px">Öffnung</div><div class="chips" data-st="opener">${OPENERS.map(([v,l])=>`<button type="button" class="chip" data-v="${v}">${l}</button>`).join("")}</div></div>
+        <div><div class="small muted" style="margin-bottom:6px">Farbwelt</div><div class="chips" data-st="skin">${SKINLIST.map(([v,l])=>`<button type="button" class="chip" data-v="${v}">${l}</button>`).join("")}</div></div>
+        <div><div class="small muted" style="margin-bottom:6px">Effekt</div><div class="chips" data-st="effect">${EFFECTS.map(([v,l])=>`<button type="button" class="chip" data-v="${v}">${l}</button>`).join("")}</div></div>
+      </div></details>
+      <div><div class="small muted" style="margin-bottom:6px">Sprache der Karte</div><div class="chips" id="lg"><button type="button" class="chip" data-l="de">Deutsch</button><button type="button" class="chip" data-l="tr">Türkçe</button></div>
+        <p class="small muted" style="margin-top:6px">Gäste können auf der Karte zusätzlich zwischen DE und TR umschalten.</p></div>`;
+    const mono = (K.a && K.b) ? `${K.a[0]} & ${K.b[0]}` : "A & B";
+    const draw = () => {
+      $("#dg").innerHTML = DESIGNS.map(d => `<button type="button" class="design" data-d="${d.id}" aria-pressed="${K.designId===d.id}">${swatch(d.style, mono)}<span class="t">${d.name}</span><span class="s">${d.sub}</span></button>`).join("");
+      $$("#dg [data-d]").forEach(b => b.onclick = () => { const d = DESIGNS.find(x => x.id === b.dataset.d); K.designId = d.id; K.style = {...d.style}; changed(); draw(); pushPreview(true); });
+      $$("[data-st]").forEach(g => $$(".chip", g).forEach(c => { c.setAttribute("aria-pressed", K.style[g.dataset.st] === c.dataset.v);
+        c.onclick = () => { K.style[g.dataset.st] = c.dataset.v; K.designId = DESIGNS.find(d => d.style.opener===K.style.opener && d.style.skin===K.style.skin && d.style.effect===K.style.effect)?.id || ""; changed(); draw(); pushPreview(true); }; }));
+      $$("#lg .chip").forEach(c => { c.setAttribute("aria-pressed", K.lang === c.dataset.l); c.onclick = () => {
+        const old = K.lang, nl = c.dataset.l; if (old === nl) return;
+        if (K.headline === TXT[old].headline) K.headline = TXT[nl].headline;
+        if (K.intro === TXT[old].intro) K.intro = TXT[nl].intro;
+        K.lang = nl; changed(); draw(); }; });
+    };
+    draw();
+  },
+  namen(p){
+    p.innerHTML = `<div class="step-h"><h2>Namen & Datum</h2><p class="muted">So erscheint es groß auf der Titelseite.</p></div>
+      <div class="row">${field("a","Vorname 1",{ph:"z. B. Ayşe", attrs:'autocomplete="off"', max:40})}${field("b","Vorname 2",{ph:"z. B. Mehmet", attrs:'autocomplete="off"', max:40})}</div>
+      <div class="row">${field("date","Datum",{type:"date"})}${field("time","Uhrzeit",{type:"time"})}</div>
+      ${field("headline","Überschrift",{ph:"Wir heiraten", max:60})}
+      ${field("intro","Persönlicher Text",{area:true, hint:"(erscheint als Brief an eure Gäste)"})}`;
+    bind(p);
+  },
+  fotos(p){
+    p.innerHTML = `<div class="step-h"><h2>Fotos</h2><p class="muted">Optional, aber schön: ein Titelbild und bis zu 12 Fotos für die Galerie. Bilder werden automatisch verkleinert.</p></div>
+      <div class="stack" style="gap:8px"><b>Titelbild</b><div id="cv"></div></div>
+      <div class="stack" style="gap:8px"><b>Galerie</b><div class="gal" id="gl"></div>
+        <label class="drop" id="gdrop"><input type="file" accept="image/*" multiple id="gin"><span style="font-size:26px">🖼️</span><span>Fotos auswählen</span><span class="small muted">JPG, PNG oder HEIC aus der Fotomediathek</span></label></div>
+      <div class="bar" id="ubar" hidden><i></i></div><div class="small muted" id="umsg"></div>
+      ${field("video","Video-Link (optional)",{type:"url", ph:"https://youtube.com/…", hint:"YouTube oder Vimeo"})}`;
+    bind(p);
+    const drawCover = () => {
+      $("#cv").innerHTML = K.cover ? `<div class="cover-prev" style="background-image:url('${esc(K.cover)}')"><button type="button" id="cvx" aria-label="Entfernen">×</button></div>`
+        : `<label class="drop"><input type="file" accept="image/*" id="cin"><span style="font-size:26px">📷</span><span>Titelbild auswählen</span><span class="small muted">Am besten ein Querformat-Foto von euch</span></label>`;
+      $("#cvx") && ($("#cvx").onclick = () => { K.cover = ""; changed(); drawCover(); });
+      $("#cin") && ($("#cin").onchange = async e => { const f = e.target.files[0]; if (!f) return;
+        try { K.cover = await uploadImage(f, "Titelbild"); changed(); drawCover(); } catch (er) { umsg(ERR(er)); } });
+    };
+    const drawGal = () => {
+      $("#gl").innerHTML = K.gallery.map((u, i) => `<div class="g" style="background-image:url('${esc(u)}')"><button type="button" data-gx="${i}" aria-label="Entfernen">×</button></div>`).join("");
+      $$("[data-gx]").forEach(b => b.onclick = () => { K.gallery.splice(+b.dataset.gx, 1); changed(); drawGal(); });
+      $("#gdrop").hidden = K.gallery.length >= 12;
+    };
+    $("#gin").onchange = async e => {
+      const fs = [...e.target.files].slice(0, 12 - K.gallery.length);
+      for (let i = 0; i < fs.length; i++) { try { K.gallery.push(await uploadImage(fs[i], `Foto ${i+1} von ${fs.length}`)); changed(); drawGal(); } catch (er) { umsg(ERR(er)); break; } }
+      e.target.value = "";
+    };
+    drawCover(); drawGal();
+  },
+  ablauf(p){
+    p.innerHTML = `<div class="step-h"><h2>Ablauf & Orte</h2><p class="muted">Leere Einträge werden einfach nicht angezeigt.</p></div>
+      <b>Ablauf des Tages</b><div class="stack" id="sch" style="gap:10px"></div>
+      <b style="margin-top:8px">Orte</b><div class="stack" id="ven" style="gap:10px"></div>`;
+    listEditor($("#sch"), "schedule", [{k:"time", label:"Uhrzeit", type:"time", flex:"0 0 120px"}, {k:"title", label:"Was", ph:"z. B. Trauung"}, {k:"place", label:"Wo (optional)", ph:"z. B. Rathaus"}], "Programmpunkt", {time:"", title:"", place:""});
+    listEditor($("#ven"), "venues", [{k:"label", label:"Art", ph:"Trauung / Feier", flex:"1 1 120px"}, {k:"name", label:"Name", ph:"z. B. Gut Rosenhof"}, {k:"address", label:"Adresse", ph:"Straße, PLZ Ort", flex:"1 1 100%"}, {k:"note", label:"Hinweis (optional)", ph:"z. B. Parkplätze vorhanden", flex:"1 1 100%"}], "Ort", {label:"", name:"", address:"", note:""});
+  },
+  mehr(p){
+    p.innerHTML = `<div class="step-h"><h2>Weitere Infos</h2><p class="muted">Alles optional. Nur ausgefüllte Bereiche erscheinen auf der Karte.</p></div>
+      <details class="more"${K.dresscode?" open":""}><summary>Dresscode</summary><div class="stack">${field("dresscode","Text",{area:true, ph:"z. B. Festlich elegant, gern in Grüntönen."})}
+        <div class="stack" style="gap:6px"><span class="small muted">Farben (optional)</span><div class="chips" id="cols"></div></div></div></details>
+      <details class="more"${K.giftText||K.iban?" open":""}><summary>Geschenke</summary><div class="stack">${field("giftText","Text",{area:true, ph:"Eure Anwesenheit ist das schönste Geschenk …"})}
+        <div class="row">${field("holder","Kontoinhaber")}${field("iban","IBAN",{ph:"DE00 …"})}</div>${field("giftLink","Link zur Wunschliste",{type:"url", ph:"https://…"})}</div></details>
+      <details class="more"${K.hotels.length?" open":""}><summary>Unterkünfte</summary><div class="stack" id="hot" style="gap:10px"></div></details>
+      <details class="more"${K.contactName?" open":""}><summary>Ansprechpartner bei Fragen</summary><div class="row">${field("contactName","Name",{ph:"z. B. Trauzeugin Elif"})}${field("contactPhone","Telefon",{type:"tel"})}</div></details>`;
+    bind(p);
+    listEditor($("#hot"), "hotels", [{k:"name", label:"Name"}, {k:"note", label:"Hinweis"}, {k:"link", label:"Link", type:"url", ph:"https://…", flex:"1 1 100%"}], "Unterkunft", {name:"", note:"", link:""});
+    const PAL = ["#5f7464","#a9b8a3","#d8cdb6","#8a6f4e","#c47d88","#eab8bd","#3e4c5e","#f1e8d2","#2b2b2b","#ffffff"];
+    const dc = () => { $("#cols").innerHTML = PAL.map(c => `<button type="button" class="chip" data-c="${c}" aria-pressed="${K.colors.includes(c)}" style="width:40px;height:40px;padding:0;background:${c};${K.colors.includes(c)?"outline:3px solid var(--accent);outline-offset:2px":""}" aria-label="${c}"></button>`).join("");
+      $$("[data-c]").forEach(b => b.onclick = () => { const c = b.dataset.c; K.colors = K.colors.includes(c) ? K.colors.filter(x => x !== c) : [...K.colors, c].slice(0, 6); changed(); dc(); }); };
+    dc();
+  },
+  zusage(p){
+    p.innerHTML = `<div class="step-h"><h2>Zusagen</h2><p class="muted">Gäste antworten direkt auf der Karte. Ihr bekommt bei jeder Zu- oder Absage eine E-Mail.</p></div>
+      <div class="row">${field("deadline","Antwort bis (optional)",{type:"date"})}${field("maxPersons","Max. Personen pro Antwort",{type:"number", attrs:'min="1" max="20" inputmode="numeric"'})}</div>
+      ${field("notify","E-Mail für Benachrichtigungen",{type:"email", hint:"(Standard: eure Konto-E-Mail)"})}
+      <p class="small muted">Tipp: Für Familien stellt z. B. 6 Personen ein. Jede Person trägt ihren Namen selbst ein.</p>`;
+    bind(p);
+  }
+};
+
+/* Bilder: verkleinern und hochladen */
+const umsg = t => { const m = $("#umsg"); if (m) m.textContent = t; };
+const shrink = file => new Promise((res, rej) => {
+  const img = new Image(); img.onload = () => {
+    const k = Math.min(1, 2000 / Math.max(img.width, img.height)), c = document.createElement("canvas");
+    c.width = Math.round(img.width * k); c.height = Math.round(img.height * k);
+    c.getContext("2d").drawImage(img, 0, 0, c.width, c.height); c.toBlob(b => b ? res(b) : rej(new Error("Bild")), "image/jpeg", .85);
+    URL.revokeObjectURL(img.src);
+  }; img.onerror = () => rej(new Error("Dieses Bildformat wird nicht unterstützt. Bitte JPG oder PNG wählen.")); img.src = URL.createObjectURL(file);
+});
+async function uploadImage(file, label){
+  const bar = $("#ubar"), fill = bar?.firstElementChild;
+  umsg(`${label}: wird vorbereitet …`); if (bar) { bar.hidden = false; fill.style.width = "5%"; }
+  const blob = await shrink(file);
+  const { data: { session: s } } = await sb.auth.getSession();
+  const r = await fetch(BE.url + "/functions/v1/upload-url", { method: "POST", headers: { apikey: BE.key, Authorization: "Bearer " + s.access_token, "Content-Type": "application/json" }, body: JSON.stringify({ type: "image/jpeg" }) });
+  const j = await r.json().catch(() => ({})); if (!r.ok) throw new Error(j.error || r.status);
+  await new Promise((res, rej) => {
+    const fd = new FormData(); fd.append("cacheControl", "31536000"); fd.append("", blob);
+    const x = new XMLHttpRequest(); x.open("PUT", j.signedUrl); x.setRequestHeader("x-upsert", "false");
+    x.upload.onprogress = e => { if (e.lengthComputable) { const pct = Math.round(e.loaded / e.total * 100); fill && (fill.style.width = pct + "%"); umsg(`${label}: ${pct} %`); } };
+    x.onload = () => x.status < 300 ? res() : rej(new Error("Upload " + x.status)); x.onerror = () => rej(new Error("Failed to fetch"));
+    x.send(fd);
+  });
+  umsg(`${label}: fertig ✓`); if (bar) setTimeout(() => bar.hidden = true, 800);
+  return j.publicUrl;
+}
+
+/* Vorschau */
+const previewConfig = () => { const c = toConfig(K); c.id = cardId || "vorschau"; if (!c.couple.a) c.couple.a = "Vorname"; if (!c.couple.b) c.couple.b = "Vorname"; if (!c.date) c.date = new Date(Date.now() + 200 * 864e5).toISOString(); return c; };
+let pvT;
+function pushPreview(now){
+  clearTimeout(pvT);
+  pvT = setTimeout(() => {
+    try { sessionStorage.setItem("previewConfig", JSON.stringify(previewConfig())); } catch {}
+    const f = $("#pvf"); if (f && getComputedStyle($(".pv-side")).display !== "none") { const y = (() => { try { return f.contentWindow.scrollY; } catch { return 0; } })();
+      f.onload = () => { try { if (y) f.contentWindow.scrollTo(0, y); } catch {} };
+      f.src = "vorschau.html?skip=" + Date.now(); }
+  }, now ? 0 : 700);
+}
+function previewOverlay(){
+  try { sessionStorage.setItem("previewConfig", JSON.stringify(previewConfig())); } catch {}
+  const o = document.createElement("div"); o.className = "overlay";
+  o.innerHTML = `<div class="bar2"><b>Vorschau – so sehen es eure Gäste</b><button class="btn small" id="ovx">Schließen</button></div><iframe src="vorschau.html?t=${Date.now()}" title="Vorschau"></iframe>`;
+  document.body.appendChild(o); document.body.style.overflow = "hidden";
+  $("#ovx").onclick = () => { o.remove(); document.body.style.overflow = ""; };
+}
+
+/* Speichern */
+async function finish(){
+  for (let i = 0; i < STEPS.length; i++) { const v = validate(i); if (v) { toast(v, 3500); return go(i); } }
+  const btn = $("#next"); btn.disabled = true; const old = btn.textContent; btn.innerHTML = `<span class="spinner" style="border-top-color:#fff"></span> Wird gespeichert …`;
+  try {
+    const { data, error } = await sb.rpc("save_my_card", { p_id: cardId, p_config: toConfig(K), p_notify: K.notify || "" });
+    if (error) throw error;
+    dirty = false; store.set("draft:new", null);
+    const isNew = !cardId; cardId = data.id; cardTok = data.token;
+    if (isNew) nav.set("#fertig/" + data.id); else { toast("Gespeichert ✓"); btn.disabled = false; btn.textContent = old; nav.set("#fertig/" + data.id); }
+  } catch (e) { toast(ERR(e), 4000); btn.disabled = false; btn.textContent = old; }
+}
+addEventListener("beforeunload", e => { if (dirty && cardId) { e.preventDefault(); e.returnValue = ""; } });
+
+/* ================= Fertig: Link teilen ================= */
+async function viewDone(id){
+  main.innerHTML = `<div class="center"><span class="spinner"></span></div>`;
+  const { data, error } = await sb.rpc("my_card", { p_id: id });
+  if (error) { main.innerHTML = `<div class="msg err">${esc(ERR(error))}</div>`; return; }
+  const url = linkOf(data.token), names = `${data.config.couple?.a} & ${data.config.couple?.b}`;
+  document.title = "Eure Karte ist fertig";
+  main.innerHTML = `<div class="panel stack done-box" style="max-width:640px;margin:20px auto;padding:30px 20px">
+    <div class="big-ok">✓</div><h1>Eure Karte ist fertig!</h1>
+    <p class="muted">Das ist euer persönlicher Link. Schickt ihn per WhatsApp an alle Gäste. Jeder Gast trägt beim Antworten seinen Namen ein, und ihr bekommt eine E-Mail.</p>
+    <div class="linkbox"><input type="text" readonly value="${esc(url)}" id="lk" aria-label="Link"><button class="btn solid" id="cp" style="flex:none">Kopieren</button></div>
+    <div class="row" style="width:100%;max-width:560px">
+      <a class="btn wa" target="_blank" rel="noopener" href="https://wa.me/?text=${encodeURIComponent("Wir heiraten! 💍 Hier ist unsere Einladung: " + url)}">Per WhatsApp senden</a>
+      <a class="btn" href="${esc(url)}" target="_blank" rel="noopener">Karte öffnen</a></div>
+    <div class="row" style="width:100%;max-width:560px"><button class="btn ghost" id="ed">Bearbeiten</button><button class="btn ghost" id="rs">Antworten ansehen</button><button class="btn ghost" id="ov">Meine Karten</button></div>
+  </div>`;
+  $("#lk").onclick = e => e.target.select();
+  $("#cp").onclick = () => copy(url);
+  $("#ed").onclick = () => nav.set("#bearbeiten/" + id);
+  $("#rs").onclick = () => nav.set("#antworten/" + id);
+  $("#ov").onclick = () => nav.set("#karten");
+  void names;
+}
+
+/* ================= Antworten ================= */
+async function viewRsvps(id){
+  main.innerHTML = `<div class="center"><span class="spinner"></span></div>`;
+  const [{ data: card, error: e1 }, { data: list, error: e2 }] = await Promise.all([sb.rpc("my_card", { p_id: id }), sb.rpc("my_rsvps", { p_id: id })]);
+  if (e1 || e2) { main.innerHTML = `<div class="msg err">${esc(ERR(e1 || e2))}</div>`; return; }
+  const yes = list.filter(r => r.attending), no = list.filter(r => !r.attending);
+  const persons = yes.reduce((n, r) => n + (r.persons?.length || 0), 0);
+  const names = r => (r.persons || []).map(p => p.name).filter(Boolean).join(", ") || "–";
+  const when = d => new Intl.DateTimeFormat("de-DE", {day:"2-digit", month:"2-digit", hour:"2-digit", minute:"2-digit"}).format(new Date(d));
+  document.title = "Antworten";
+  main.innerHTML = `<div class="stack">
+    <div class="row" style="align-items:end"><div class="stack" style="gap:4px;flex:3 1 260px"><h1>Antworten</h1><p class="muted">${esc(card.config.couple?.a)} &amp; ${esc(card.config.couple?.b)}${card.config.date ? " · " + esc(fmtDate(card.config.date)) : ""}</p></div>
+      <div class="row" style="flex:1 1 260px;justify-content:flex-end;gap:8px"><button class="btn small" id="csv" style="flex:none">Als Tabelle (CSV)</button><button class="btn small solid" id="sh" style="flex:none">Link teilen</button></div></div>
+    <div class="stats"><span class="stat">Zusagen <b>${yes.length}</b></span><span class="stat">Personen <b>${persons}</b></span><span class="stat">Absagen <b>${no.length}</b></span></div>
+    <div class="panel" style="padding:8px 14px;overflow-x:auto">${list.length ? `<table><thead><tr><th>Antwort</th><th>Namen</th><th>Nachricht</th><th>Zeit</th><th></th></tr></thead><tbody>
+      ${list.map(r => `<tr><td><span class="pill ${r.attending?"y":"n"}">${r.attending?"Kommt":"Absage"}</span></td><td>${esc(names(r))}${r.attending&&r.persons?.length>1?` <span class="muted small">(${r.persons.length})</span>`:""}</td><td>${esc(r.message||"")}</td><td class="small muted" style="white-space:nowrap">${when(r.updated_at)}</td>
+        <td><button class="btn small ghost danger" data-hide="${esc(r.id)}" title="Eintrag entfernen" aria-label="Entfernen">×</button></td></tr>`).join("")}</tbody></table>`
+      : `<p class="muted" style="padding:18px 4px">Noch keine Antworten. Teilt den Link mit euren Gästen.</p>`}</div>
+  </div>`;
+  $("#sh").onclick = () => share(card.token, "");
+  $$("[data-hide]").forEach(b => b.onclick = async () => { if (!confirm("Diese Antwort entfernen?")) return; const { error } = await sb.rpc("hide_my_rsvp", { p_rid: b.dataset.hide }); if (error) return toast(ERR(error)); viewRsvps(id); });
+  $("#csv").onclick = () => {
+    const q = v => `"${String(v ?? "").replace(/"/g, '""')}"`;
+    const rows = [["Antwort","Personen","Namen","Nachricht","Zeit"], ...list.map(r => [r.attending ? "Zusage" : "Absage", r.attending ? (r.persons?.length || 0) : 0, names(r), r.message || "", new Date(r.updated_at).toLocaleString("de-DE")])];
+    const blob = new Blob(["﻿" + rows.map(r => r.map(q).join(";")).join("\r\n")], {type: "text/csv;charset=utf-8"});
+    const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = "antworten.csv"; a.click();
+  };
+}
+
+/* ================= Konto ================= */
+function viewAccount(){
+  document.title = "Konto";
+  main.innerHTML = `<div class="auth stack"><h1>Konto</h1><div class="panel stack">
+    <div><div class="small muted">Angemeldet als</div><b>${esc(user.email)}</b></div>
+    <form id="cpf" class="stack"><label class="f"><span><b>Neues Passwort</b></span><input type="password" id="np" autocomplete="new-password" minlength="6"></label><button class="btn">Passwort ändern</button></form>
+    <button class="btn solid" id="lo">Abmelden</button></div></div>`;
+  $("#cpf").onsubmit = async e => { e.preventDefault(); const { error } = await sb.auth.updateUser({ password: $("#np").value }); toast(error ? ERR(error) : "Passwort geändert"); };
+  $("#lo").onclick = async () => { await sb.auth.signOut(); nav.set(""); };
+}
+
+/* ================= Start ================= */
+let booted = false;
+if (sb) {
+  sb.auth.onAuthStateChange((ev, s) => {
+    if (ev === "PASSWORD_RECOVERY") recovery = true;
+    if (!booted) return;
+    const was = user?.id; session = s; user = s?.user || null;
+    if (ev === "PASSWORD_RECOVERY") { recovery = true; route(); return; }
+    if ((user?.id || null) !== (was || null)) {
+      if (user && /^#(anmelden|registrieren)?$/.test(location.hash || "#")) history.replaceState(null, "", "#karten");
+      if (user && location.search.includes("code=")) history.replaceState(null, "", location.pathname + "#karten");
+      route();
+    }
+  });
+  const { data } = await sb.auth.getSession();
+  session = data.session; user = session?.user || null;
+  if (/access_token|error_description/.test(location.hash)) history.replaceState(null, "", location.pathname + (user ? "#karten" : ""));
+  if (user && /^#(anmelden|registrieren)?$/.test(location.hash || "#")) history.replaceState(null, "", "#karten");
+  if (location.search.includes("code=")) history.replaceState(null, "", location.pathname + (location.hash || "#karten"));
+}
+booted = true;
+route();
+</script>

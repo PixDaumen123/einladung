@@ -356,6 +356,7 @@ textarea{min-height:80px;resize:vertical;border:1px solid var(--line);padding:10
 
 footer{padding-block:70px 120px;text-align:center;color:var(--muted);font-size:14px}
 footer .script{font-size:40px;color:var(--ink)}
+footer .made{margin-top:28px;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);text-decoration:none;border-bottom:1px solid var(--line);padding-bottom:3px}
 .crest{width:92px;height:92px;border-radius:50%;display:grid;place-items:center;border:1px solid var(--gold);position:relative}
 .crest::before{content:"";position:absolute;inset:5px;border-radius:50%;border:.5px solid var(--gold)}
 .crest span{font:400 27px var(--f-script);color:var(--gold);white-space:nowrap}
@@ -402,6 +403,13 @@ if (BE) {
   if (/^[A-Za-z0-9]{12,40}$/.test(tk)) { try { SERVER = await rpc("get_invitation", {p_token:tk}); } catch {} }
   C = SERVER ? {...SERVER.config, demo:false, guests:{[tk]:SERVER.guest}} : {id:"x", couple:{a:"",b:"",initials:""}, guests:{}};
 }
+/* Live-Vorschau im Karten-Baukasten: Daten kommen aus sessionStorage */
+const PREVIEW = !!RAW.preview;
+if (PREVIEW) {
+  try { C = JSON.parse(sessionStorage.getItem("previewConfig")) || C; } catch {}
+  C = {...C, demo:false, guests:{preview:{name:"", max:Math.max(1, +C.rsvp?.maxPersons || 4), lang:C.defaultLang || "de", open:true}}};
+  try { localStorage.removeItem("lang:" + C.id); localStorage.removeItem("rsvp:" + C.id + ":preview"); } catch {}
+}
 /* Gestaltung: opener gate|seal|velvet, skin salbei|nacht|rose|sand, effect blaetter|gold|aus */
 const S = Object.assign({opener:"gate", skin:"salbei", effect:"blaetter"}, C.style);
 if (C.demo) { try { Object.assign(S, JSON.parse(localStorage.getItem("demoStyle")) || {}); } catch {} }
@@ -424,7 +432,8 @@ const T = {
       errSend:"Senden hat nicht geklappt. Bitte prüft eure Verbindung und versucht es erneut.",
       contact:"Fragen? Meldet euch bei",seeYou:"Wir freuen uns auf euch",locked:"Diese Einladung ist persönlich.",
       lockedSub:"Bitte öffnet den Link aus eurer Nachricht.",music:"Musik",preview:"Vorschau als",
-      demoSaved:"Vorschau: Antwort nur auf diesem Gerät gespeichert."},
+      demoSaved:"Vorschau: Antwort nur auf diesem Gerät gespeichert.",
+      dearAll:"Liebe Familie, liebe Freunde",toAllS:"Für",toAllB:"unsere Liebsten",made:"Eigene Einladung kostenlos erstellen"},
   tr:{tap:"Açmak için dokunun",forYou:"Sayın",dear:"Sevgili",with:"Sevgilerimizle",
       days:"Gün",hours:"Saat",mins:"Dakika",secs:"Saniye",countEyebrow:"Büyük güne kalan",countDone:"Büyük gün bugün!",
       scratchEyebrow:"Tarihimiz",scratchHint:"Altını kazıyın",
@@ -440,7 +449,8 @@ const T = {
       errSend:"Gönderilemedi. Lütfen bağlantınızı kontrol edip tekrar deneyin.",
       contact:"Sorularınız için:",seeYou:"Sizi aramızda görmek dileğiyle",locked:"Bu davetiye kişiye özeldir.",
       lockedSub:"Lütfen size gönderilen bağlantıyı açın.",music:"Müzik",preview:"Önizleme:",
-      demoSaved:"Önizleme: Yanıt yalnızca bu cihazda kaydedildi."}
+      demoSaved:"Önizleme: Yanıt yalnızca bu cihazda kaydedildi.",
+      dearAll:"Sevgili ailemiz ve dostlarımız",toAllS:"Sevgili",toAllB:"misafirlerimize",made:"Kendi davetiyeni ücretsiz oluştur"}
 };
 
 /* ---------- Helfer ---------- */
@@ -456,7 +466,7 @@ const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
 /* ---------- Gast ---------- */
 const tokens = Object.keys(C.guests || {});
 let token = decodeURIComponent(location.hash.slice(1));
-if (!C.guests?.[token]) token = C.demo ? (store.get("demoGuest") in (C.guests||{}) ? store.get("demoGuest") : tokens[0]) : null;
+if (!C.guests?.[token]) token = C.demo ? (store.get("demoGuest") in (C.guests||{}) ? store.get("demoGuest") : tokens[0]) : (PREVIEW ? "preview" : null);
 const guest = token ? C.guests[token] : null;
 let lang = store.get("lang:" + C.id) || guest?.lang || C.defaultLang || "de";
 const L = o => (o && typeof o === "object") ? (o[lang] || o.de || Object.values(o)[0] || "") : (o ?? "");
@@ -465,11 +475,12 @@ const date = new Date(C.date);
 const loc = () => lang === "tr" ? "tr-TR" : "de-DE";
 const fmtDate = (d, o) => new Intl.DateTimeFormat(loc(), o).format(d);
 const rsvpKey = "rsvp:" + C.id + ":" + token;
-if (BE && SERVER) store.set(rsvpKey, SERVER.rsvp || null);
+if (BE && SERVER && !guest?.open) store.set(rsvpKey, SERVER.rsvp || null);
 const ini = (C.couple?.initials || ((C.couple?.a||"")[0]||"") + "&" + ((C.couple?.b||"")[0]||"")).split("&").map(x=>x.trim());
 const app = $("#app");
 
 if (!guest) {
+  if (BE && !location.hash) { location.replace("start.html"); return; }
   app.innerHTML = `<div class="lockscreen"><div class="stack">
     <div class="crest"><span>✦</span></div>
     <h2>${t("locked")}</h2><p class="hint">${t("lockedSub")}</p>
@@ -685,7 +696,7 @@ function render(){
 
   sec.push(`<section class="sec rv snap"><div class="wrap"><div class="letter">${corners(5,9)}
       <div class="stack" style="gap:16px">
-        <div class="dear">${t("dear")} ${esc(guest.name)},</div>
+        <div class="dear">${guest.open ? t("dearAll") : t("dear") + " " + esc(guest.name)},</div>
         ${L(C.intro)?`<p>${esc(L(C.intro))}</p>`:""}
         <div class="hint" style="margin-top:6px">${t("with")}</div>
         <div class="sig">${esc(C.couple.a)} &amp; ${esc(C.couple.b)}</div>
@@ -750,6 +761,7 @@ function render(){
   sec.push(`<footer><div class="wrap stack"><div class="crest"><span>${esc(ini.join("&"))}</span></div>
       <div class="script">${t("seeYou")}</div>
       ${C.contact?.name?`<div>${t("contact")} ${esc(C.contact.name)}${C.contact.phone?`<br><span style="user-select:all">${esc(C.contact.phone)}</span>`:""}</div>`:""}
+      ${SERVER?.free||PREVIEW?`<a class="made" href="start.html" target="_blank" rel="noopener">${t("made")}</a>`:""}
     </div></footer>`);
 
   const langBtns = ["de","tr"].map(l=>`<button type="button" data-lang="${l}" aria-pressed="${l===lang}">${l.toUpperCase()}</button>`).join("");
@@ -945,14 +957,14 @@ function rsvp(){
   const box = $("#rsvpBox"), saved = store.get(rsvpKey);
   if (saved && !rsvp.editing) return thanks(saved);
   const max = Math.max(1, guest.max||1), prev = saved || {};
-  let count = Math.min(prev.persons?.length || max, max);
+  let count = Math.min(prev.persons?.length || (guest.open ? 1 : max), max);
   box.innerHTML = `<form id="rsvpForm" novalidate>
     <div class="choice" role="radiogroup">
       <input type="radio" name="att" id="attY" value="yes"${prev.attending===true?" checked":""}><label for="attY">${t("yes")}</label>
       <input type="radio" name="att" id="attN" value="no"${prev.attending===false?" checked":""}><label for="attN">${t("no")}</label>
     </div>
-    <div id="yesPart" ${prev.attending===false?"hidden":""} style="display:flex;flex-direction:column;gap:20px">
-      ${max>1?`<div class="field" style="align-items:center;text-align:center"><span>${t("persons")}</span>
+    <div id="yesPart" ${prev.attending===false&&!guest.open?"hidden":""} style="display:flex;flex-direction:column;gap:20px">
+      ${max>1?`<div class="field" id="stepWrap" ${prev.attending===false?"hidden":""} style="align-items:center;text-align:center"><span>${t("persons")}</span>
         <div class="stepper"><button type="button" id="minus" aria-label="−">−</button><output id="cnt">${count}</output><button type="button" id="plus" aria-label="+">+</button></div>
         <div class="hint">${t("maxNote").replace("{n}",max)}</div></div>`:""}
       <div id="persons" style="display:flex;flex-direction:column;gap:14px"></div>
@@ -972,18 +984,22 @@ function rsvp(){
   drawPersons();
   $("#minus")?.addEventListener("click",()=>{ if(count>1){ count--; drawPersons(); } });
   $("#plus")?.addEventListener("click",()=>{ if(count<max){ count++; drawPersons(); } });
-  form.querySelectorAll("[name=att]").forEach(r=>r.onchange=()=>{ $("#yesPart").hidden = r.value==="no" && r.checked; });
+  form.querySelectorAll("[name=att]").forEach(r=>r.onchange=()=>{ const no = r.value==="no" && r.checked;
+    if (!guest.open) { $("#yesPart").hidden = no; return; }
+    if ($("#stepWrap")) $("#stepWrap").hidden = no;
+    if (no && count > 1) { count = 1; drawPersons(); } });
   form.onsubmit = async e => {
     e.preventDefault();
     const err=$("#err"); err.hidden=true;
     const att = form.querySelector("[name=att]:checked")?.value;
     if (!att) { err.textContent=t("errChoose"); err.hidden=false; return; }
-    const persons = att==="yes" ? people() : [];
+    const persons = att==="yes" || guest.open ? people() : [];
     if (persons.some(p=>!p.name)) { err.textContent=t("errName"); err.hidden=false; return; }
     const data = { weddingId:C.id, token, guest:guest.name, attending:att==="yes", persons, message:$("#msg").value.trim(), lang, sentAt:new Date().toISOString() };
     const btn=form.querySelector("[type=submit]"); btn.disabled=true; btn.textContent=t("sending");
     try {
-      if (BE) await rpc("submit_rsvp", {p_token:token, p_data:data});
+      if (BE && guest.open) data.rid = await rpc("submit_open_rsvp", {p_token:token, p_data:{...data, rid:saved?.rid || null}});
+      else if (BE) await rpc("submit_rsvp", {p_token:token, p_data:data});
       else if (safeUrl(C.rsvp?.endpoint)) { const res = await fetch(C.rsvp.endpoint,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify(data)}); if (!res.ok) throw new Error(res.status); }
       store.set(rsvpKey, data); rsvp.editing=false; thanks(data);
       if (data.attending) confetti(box);
@@ -993,9 +1009,9 @@ function rsvp(){
 function thanks(d){
   $("#rsvpBox").innerHTML = `<div class="thanks"><div class="script">${t("thanks")}</div><p>${d.attending?t("thxYes"):t("thxNo")}</p>
     ${d.attending&&d.persons?.length?`<p class="hint">${d.persons.map(p=>esc(p.name)).join(", ")}</p>`:""}
-    ${C.demo&&!BE?`<p class="hint">${t("demoSaved")}</p>`:""}
-    <button class="btn" type="button" id="chg">${t("change")}</button></div>`;
-  $("#chg").onclick=()=>{ rsvp.editing=true; rsvp(); };
+    ${(C.demo||PREVIEW)&&!BE?`<p class="hint">${t("demoSaved")}</p>`:""}
+    <button class="btn" type="button" id="chgBtn">${t("change")}</button></div>`;
+  $("#chgBtn").onclick=()=>{ rsvp.editing=true; rsvp(); };
 }
 
 /* ---------- Öffnung ---------- */
@@ -1037,7 +1053,8 @@ function opener(){
         <div class="env-letter"><div class="flora" data-fl>${Flora.divider(22)}</div><div class="script">${names}</div><div class="eyebrow">${esc(fmtDate(date,{day:"2-digit",month:"2-digit",year:"numeric"}))}</div></div>
         <div class="env-front"></div>
         <div class="flap"><div class="f-out"></div><div class="f-in">${S.opener==="velvet"?"":`<div class="flora" data-fl>${Flora.sprig(27)}</div>`}</div></div>${wax}</button>`;
-  const to = S.opener === "kuvert" ? `<small>${t("forYou")}</small>${esc(guest.name)}` : `${t("forYou")} ${esc(guest.name)}`;
+  const [toS, toB] = guest.open ? [t("toAllS"), t("toAllB")] : [t("forYou"), esc(guest.name)];
+  const to = S.opener === "kuvert" ? `<small>${toS}</small>${toB}` : `${toS} ${toB}`;
   ov.innerHTML = `${S.opener==="velvet"?'<canvas id="dust"></canvas>':""}<div class="op-stage">
     <div class="op-to">${to}</div>${card}<div class="op-hint">${t("tap")}</div></div>`;
   document.body.appendChild(ov); document.body.classList.add("locked");
@@ -1071,6 +1088,6 @@ function goldDust(cv){
 }
 
 render();
-opener();
+if (PREVIEW && /skip/.test(location.search)) { startCover(); } else opener();
 })();
 </script>

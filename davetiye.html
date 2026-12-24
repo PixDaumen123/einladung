@@ -14,7 +14,7 @@
 <title>Düğün Davetiyesi</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Pinyon+Script&family=Jost:wght@300;400;500&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Pinyon+Script&family=Jost:wght@300;400;500&family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;1,6..96,400&family=EB+Garamond:ital,wght@0,400;0,500;1,400&display=swap">
 
 <!-- ============================================================
      KUNDENDATEN: Nur dieser Block wird pro Brautpaar ersetzt.
@@ -391,6 +391,318 @@ h2 .ch{display:inline-block;transition:transform 1s cubic-bezier(.2,.7,.2,1) cal
   .flora .st{stroke-dashoffset:0}.flora .lf,.flora .bl{transform:none}.flora .bry{opacity:1}
   .names span{clip-path:none}.names .amp,.c-sub,.lt .ch{opacity:1;transform:none;filter:none}.swag-in,.chand-in,.mound-in{transform:none}
 }
+
+/* ================================================================
+   Muster „Aquarell“: gemalte Illustrationen aus img/aquarell/, ruhige Typografie, keine Rahmen, kein Gold.
+   ================================================================ */
+:root[data-skin=aquarell]{--paper:#faf7f0;--card:#fdfbf6;--ink:#35372f;--muted:#6d6a5d;--gold:#8a6f52;--gold-hi:#d9c5ab;--seal:#8d4a41;--line:#ddd4c3;
+  --leaf:#75836a;--leaf2:#b4bea8;--bloom:#ecd9d1;--bloom2:#d9b8ac;--deep:#b98d7f;--band:#eef0e8;--band-ink:#35372f;--band-muted:#6d6a5d;
+  --f-script:"Bodoni Moda","Bodoni 72",Didot,serif;--f-display:"Bodoni Moda","Bodoni 72",Didot,serif;--f-body:"EB Garamond",Garamond,Georgia,serif}
+[data-paint] body{background:var(--emboss),var(--paper);background-blend-mode:multiply;font:400 19px/1.55 var(--f-body)}
+[data-paint] .hint{font-size:17px}
+[data-paint] .eyebrow{font:italic 400 20px/1.3 var(--f-body);letter-spacing:0;text-transform:none;color:var(--gold)}
+[data-paint] h2{font:400 clamp(38px,10.5vw,52px)/1.08 var(--f-display);letter-spacing:-.015em}
+[data-paint] h3{font:400 25px/1.2 var(--f-display)}
+[data-paint] .sec{padding-block:72px;text-align:left}
+[data-paint] .stack{align-items:flex-start}
+[data-paint] .pre .rvc{filter:none;translate:0 18px}
+[data-paint] .pre h2 .ch{transform:none;opacity:1}
+.aq{display:block;pointer-events:none;user-select:none}
+[data-paint] .orn{width:auto;margin:0 0 4px}
+[data-paint] .orn .aq{width:auto;height:clamp(84px,24vw,116px)}
+[data-paint] .orn .aq.h{height:clamp(140px,40vw,180px)}
+[data-paint] .orn .aq.w{height:clamp(66px,19vw,92px)}
+/* Bilder erscheinen wie nass aufgetragen: weiche Kante wandert durch das Motiv */
+@property --wet{syntax:"<percentage>";inherits:false;initial-value:-30%}
+[data-paint] .flora .aq{-webkit-mask-image:linear-gradient(100deg,#000 var(--wet),transparent calc(var(--wet) + 30%));mask-image:linear-gradient(100deg,#000 var(--wet),transparent calc(var(--wet) + 30%))}
+[data-paint] .flora.play .aq{animation:wet 2.4s .15s cubic-bezier(.3,.1,.3,1) forwards}
+@keyframes wet{to{--wet:100%}}
+/* Cover */
+[data-skin=aquarell] .c-text{width:100%}
+[data-skin=aquarell] #yesPart>*{width:100%}
+[data-skin=aquarell] .cover{display:block;padding:0;text-align:right;min-height:max(100svh,600px)}
+[data-skin=aquarell] .sc-top{display:none}
+[data-skin=aquarell] .mound{left:0;right:0;bottom:0;display:flex;justify-content:center}
+[data-skin=aquarell] .mound-in{transform:none;animation:none!important;display:flex;justify-content:space-between;width:100%}
+[data-skin=aquarell] .mound .aq{width:auto;height:min(77svh,166vw);max-width:none}
+[data-skin=aquarell] .mound .aq.g2{display:none}
+[data-skin=aquarell] .mound .aq{-webkit-mask-image:linear-gradient(8deg,#000 var(--wet),transparent calc(var(--wet) + 30%));mask-image:linear-gradient(8deg,#000 var(--wet),transparent calc(var(--wet) + 30%))}
+[data-skin=aquarell] .mound .play .aq,[data-skin=aquarell] .mound-in.play .aq{animation-duration:3.6s}
+[data-skin=aquarell] .c-inner{width:100%;justify-items:stretch;display:block;padding:calc(clamp(64px,10svh,96px) + env(safe-area-inset-top,0px)) 26px 0}
+[data-skin=aquarell] .c-text{align-items:flex-end;padding:0;gap:0}
+[data-skin=aquarell] .c-text .eyebrow{font-size:22px}
+[data-skin=aquarell] .names{align-items:flex-end;font:400 min(clamp(44px,min(15.5vw,8.8svh),88px),calc(82vw/var(--nl,6)/.56))/1 var(--f-display);letter-spacing:-.03em;margin:10px 0 14px}
+[data-skin=aquarell] .names .n1{padding-right:.62em}
+[data-skin=aquarell] .names .amp{font:italic 400 .62em/1 var(--f-display);color:#a5705f;align-self:flex-end;padding-right:.1em;margin:.12em 0 -.06em}
+[data-skin=aquarell] .names .n2{padding-right:0}
+[data-skin=aquarell] .date-line{text-transform:none;font:400 20px/1.3 var(--f-body);letter-spacing:.02em;margin:0;font-variant-numeric:oldstyle-nums}
+[data-skin=aquarell] .c-sub{font:italic 400 20px/1.3 var(--f-body)}
+[data-skin=aquarell] .lt .ch{transform:none;filter:none}
+[data-skin=aquarell] .cue{display:none}
+[data-skin=aquarell] .cover.has-photo .c-text{text-align:right}
+/* Brief ohne Kartenkasten */
+[data-paint] .letter,[data-paint] .frame,[data-paint] .card,[data-paint] .thanks{background:none;box-shadow:none;padding:0;max-width:470px;text-align:left;align-items:flex-start}
+[data-paint] .letter::before,[data-paint] .frame::before,[data-paint] .card::before{display:none}
+[data-paint] .letter{padding-top:196px}
+[data-paint] .letter p{font-size:21px}
+[data-paint] .letter .dear{font:400 clamp(30px,8.4vw,40px)/1.15 var(--f-display);letter-spacing:-.015em}
+[data-paint] .letter .sig{font:italic 400 28px/1.2 var(--f-display);margin-top:0}
+[data-paint] .corner{width:auto}
+[data-paint] .corner .aq{height:auto;width:auto}
+[data-paint] .corner.tl{top:0;left:-8px}
+[data-paint] .corner.tl .aq{height:176px}
+[data-paint] .corner.br{display:none}
+/* Datum freirubbeln: die gemalten Rosen liegen über dem Datum */
+[data-paint] .scratch{width:min(86vw,360px);height:min(86vw,360px);align-self:center}
+[data-paint] .scratch .under,[data-paint] .scratch canvas{inset:0;width:100%;height:100%}
+[data-paint] .scratch .under{background:var(--card)}
+[data-paint] .scratch .under b{font-size:104px;letter-spacing:-.03em}
+[data-paint] .scratch .under span{font:italic 400 22px var(--f-body);letter-spacing:0;text-transform:none}
+[data-paint] .scratch>.flora{display:none}
+[data-paint] .scratch+.hint{align-self:center}
+/* Countdown als ruhige Zahlenzeile */
+[data-paint] .count{gap:0;max-width:none}
+[data-paint] .count>div{align-items:flex-start;gap:0;padding-left:14px;border-left:1px solid var(--line)}
+[data-paint] .count>div:first-child{padding-left:0;border:0}
+[data-paint] .flip{aspect-ratio:auto;height:1.15em;font-size:clamp(34px,10vw,50px);letter-spacing:-.02em}
+[data-paint] .flip b{display:block;background:none;box-shadow:none}
+[data-paint] .flip b::after{display:none}
+[data-paint] .flip.tick b{animation:none}
+[data-paint] .count small{font:italic 400 17px var(--f-body);letter-spacing:0;text-transform:none}
+/* Ablauf: helles Salbeiband über die volle Breite */
+[data-paint] .arch{border-radius:0;box-shadow:none;background:none;max-width:none;padding:0}
+[data-paint] .arch::before{display:none}
+[data-paint] .sec:has(.arch){background:var(--band)}
+[data-paint] .arch .eyebrow{color:var(--gold)}
+[data-paint] .timeline::before,[data-paint] .ico{display:none}
+[data-paint] .timeline{max-width:none}
+[data-paint] .timeline li{display:block;padding:16px 0;border-top:1px solid #d3d8c9}
+[data-paint] .timeline li>div:last-child{display:grid;grid-template-columns:84px 1fr;column-gap:12px;align-items:baseline}
+[data-paint] .timeline time{font:400 25px var(--f-display);grid-row:1/3}
+[data-paint] .timeline strong{font-size:20px;line-height:1.3}
+[data-paint] .timeline span{font-size:17px}
+/* Orte, Geschenke, Hotels */
+[data-paint] .cards{max-width:none;gap:30px}
+[data-paint] .card .addr{font-size:18px}
+[data-paint] .card+.card{border-top:1px solid var(--line);padding-top:28px}
+[data-paint] .btnrow{justify-content:flex-start}
+[data-paint] .btn{font:400 18px/1.2 var(--f-body);letter-spacing:0;text-transform:none;border-color:var(--leaf);border-radius:3px;padding:12px 20px}
+[data-paint] .btn.solid{background:#4f5c47;border-color:#4f5c47;color:#fdfbf6}
+[data-paint] .btn.solid:hover{background:#3f4a38}
+[data-paint] .swatches i{border-radius:50% 47% 52% 48%/48% 52% 47% 53%;box-shadow:none;width:52px;height:52px;opacity:.88}
+[data-paint] .iban{font:400 20px/1.4 var(--f-body);letter-spacing:.03em;font-variant-numeric:lining-nums tabular-nums}
+[data-paint] .field>span{font:italic 400 17px var(--f-body);letter-spacing:0;text-transform:none}
+[data-paint] input[type=text],[data-paint] textarea{font-size:19px;border-color:#b9b09c}
+[data-paint] .choice label{font:400 20px/1.25 var(--f-body);border-color:#b9b09c;border-radius:3px}
+[data-paint] .choice input:checked+label{background:#4f5c47;border-color:#4f5c47}
+[data-paint] #rsvpBox{justify-content:flex-start!important}
+[data-paint] #yesPart,[data-paint] #stepWrap{align-items:flex-start!important;text-align:left!important}
+[data-paint] .thanks .script{font-size:42px}
+[data-paint] footer{padding-top:40px;font-size:18px}
+[data-paint] footer .stack{align-items:center}
+[data-paint] footer .crest{width:auto;height:auto;border:0;border-radius:0}
+[data-paint] footer .crest::before{display:none}
+[data-paint] footer .crest .aq{width:132px}
+[data-paint] footer .script{font:400 32px/1.2 var(--f-display);letter-spacing:-.015em}
+[data-paint] footer .made{font:italic 400 17px var(--f-body);letter-spacing:0;text-transform:none}
+[data-paint] .ctrl button{font:400 15px var(--f-body);letter-spacing:.02em}
+[data-paint] .ctrl{right:auto;left:max(12px,env(safe-area-inset-left,0px))}
+/* Kuvert: Papier, gemaltes Innenfutter, eine Rose statt Siegel */
+[data-paint] .kv-back,[data-paint] .kv-flap .fi>i{background:#f3eee1 var(--futter,none) center/115% auto;background-blend-mode:multiply}
+[data-paint] .kv-flap .fo>i{background:var(--emboss),#f6f1e6;background-blend-mode:multiply}
+[data-paint] .kv-pocket>div{background:var(--emboss),#faf6ec;background-blend-mode:multiply}
+[data-paint] .kv-card{padding-top:26%}
+[data-paint] .kv-card::before,[data-paint] .kv .sheen,[data-paint] .kv-card .flora{display:none}
+[data-paint] .kv-card .script{font-size:clamp(28px,8vw,40px);letter-spacing:-.02em}
+[data-paint] .kw{width:clamp(136px,38vw,180px);margin:calc(clamp(136px,38vw,180px)/-2) 0 0 calc(clamp(136px,38vw,180px)/-2);filter:drop-shadow(0 5px 6px rgba(70,50,20,.28))}
+[data-paint] .kw .aq{width:100%}
+[data-paint] #opener .op-to{letter-spacing:-.015em}
+[data-paint] #opener.v-kuvert .op-to{top:71%;font-size:clamp(27px,7.6vw,36px)}
+[data-paint] #opener.v-kuvert .op-to small{font:italic 400 20px var(--f-body);letter-spacing:0;text-transform:none;margin-bottom:2px}
+[data-paint] .op-hint{font:italic 400 19px var(--f-body);letter-spacing:0;text-transform:none}
+[data-paint] .door::before,[data-paint] .door::after,[data-paint] .door .sheen{display:none}
+[data-paint] .door .flora .aq{width:100%;height:auto}
+@media(min-width:760px){
+  [data-skin=aquarell] .cover{text-align:center}
+  [data-skin=aquarell] .c-text,[data-skin=aquarell] .names,[data-skin=aquarell] .names .amp{align-items:center;align-self:center}
+  [data-skin=aquarell] .names .n1,[data-skin=aquarell] .names .amp{padding-right:.12em}
+  [data-skin=aquarell] .mound .aq{height:min(84svh,74vw)}
+  [data-skin=aquarell] .mound .aq.g2{display:block;transform:scaleX(-1)}
+}
+@media (prefers-reduced-motion:reduce){[data-paint] .flora .aq{-webkit-mask-image:none;mask-image:none}}
+
+/* ================================================================
+   Szenen-Muster: ein gemaltes Bild trägt das Cover, ein zweites ist das Tor davor.
+   Jede Karte hat eigene Schrift, Farben, Textlage und Öffnung.
+   ================================================================ */
+:root[data-skin=pfingstrose]{--paper:#15131d;--card:#1e1b28;--ink:#f3e7e2;--muted:#c0b0b5;--gold:#e3b5ae;--gold-hi:#f6dcd6;--seal:#8e4f60;--line:#3a3444;--leaf:#6f8a62;--leaf2:#9db48c;--bloom:#f3dada;--bloom2:#d99fa8;--deep:#8e4f60;--band:#0e0c15;--band-ink:var(--ink);--band-muted:var(--muted);--btn:#8f4a5e;color-scheme:dark;
+  --f-script:"Bodoni Moda",serif;--f-display:"Bodoni Moda",serif;--f-body:"Newsreader",Georgia,serif}
+:root[data-skin=jade]{--paper:#eef0dc;--card:#fafaee;--ink:#2f3d27;--muted:#5e6b4e;--gold:#6d7a35;--gold-hi:#dbe0ac;--seal:#c4b552;--line:#cdd3b3;--leaf:#5e7d46;--leaf2:#a9bd88;--bloom:#fbfbe8;--bloom2:#e9e39a;--deep:#c4b552;--band:#dfe4c6;--band-ink:var(--ink);--band-muted:var(--muted);--btn:#45603a;
+  --f-script:"Forum",serif;--f-display:"Forum",serif;--f-body:"Alegreya",Georgia,serif}
+:root[data-skin=rosengarten]{--paper:#fbecee;--card:#fff8f7;--ink:#53202f;--muted:#87596a;--gold:#a93b4d;--gold-hi:#f5c9cf;--seal:#c4384e;--line:#ecccd2;--leaf:#4d7a52;--leaf2:#9dbb9a;--bloom:#fff0f0;--bloom2:#f0a5b0;--deep:#c4384e;--band:#f6d9de;--band-ink:var(--ink);--band-muted:var(--muted);--btn:#9c3247;
+  --f-script:"Gloock",serif;--f-display:"Gloock",serif;--f-body:"Newsreader",Georgia,serif}
+:root[data-skin=segel]{--paper:#f6f1e6;--card:#fffcf4;--ink:#173f4c;--muted:#4f6d76;--gold:#a0602d;--gold-hi:#f0d3ae;--seal:#b97a45;--line:#d3d9d3;--leaf:#3f7a83;--leaf2:#9cc0c2;--bloom:#fff;--bloom2:#f1d6bb;--deep:#b97a45;--band:#dfeaea;--band-ink:var(--ink);--band-muted:var(--muted);--btn:#1b5a68;
+  --f-script:"Marcellus",serif;--f-display:"Marcellus",serif;--f-body:"Crimson Pro",Georgia,serif}
+:root[data-skin=toskana]{--paper:#faf0dc;--card:#fff9ec;--ink:#4a3016;--muted:#7b6343;--gold:#98561c;--gold-hi:#f3d49a;--seal:#b9772e;--line:#e5d3b0;--leaf:#6b7236;--leaf2:#aeb07c;--bloom:#fbe6bd;--bloom2:#e9bd72;--deep:#b9772e;--band:#f0e1c0;--band-ink:var(--ink);--band-muted:var(--muted);--btn:#67682f;
+  --f-script:"Cormorant SC",serif;--f-display:"Cormorant SC",serif;--f-body:"Alegreya",Georgia,serif}
+:root[data-skin=zitrone]{--paper:#fcf7ea;--card:#fffdf5;--ink:#173a80;--muted:#55688f;--gold:#8a6a00;--gold-hi:#f7df6a;--seal:#e0b400;--line:#d8dfec;--leaf:#7d9440;--leaf2:#bccb8b;--bloom:#fffbe0;--bloom2:#f8dd4e;--deep:#e0b400;--band:#e8eef8;--band-ink:var(--ink);--band-muted:var(--muted);--btn:#1b459c;
+  --f-script:"Gloock",serif;--f-display:"Gloock",serif;--f-body:"Newsreader",Georgia,serif}
+:root[data-skin=spitze]{--paper:#8fa6ba;--card:#9cb1c3;--ink:#13283b;--muted:#22394d;--gold:#fffaf0;--gold-hi:#fff;--seal:#d5e0e8;--line:#b9c9d6;--leaf:#dfe8ef;--leaf2:#fff;--bloom:#fff;--bloom2:#eef3f7;--deep:#d5e0e8;--band:#9cb1c3;--band-ink:var(--ink);--band-muted:var(--muted);--btn:#1f3c56;
+  --f-script:"Imperial Script",cursive;--f-display:"Imperial Script",cursive;--f-body:"Cormorant",Georgia,serif}
+:root[data-skin=iznik]{--paper:#f3f6f3;--card:#fdfefb;--ink:#10316b;--muted:#4a6187;--gold:#b13a22;--gold-hi:#f1b9a6;--seal:#b13a22;--line:#cbd9de;--leaf:#13808f;--leaf2:#8cc4ca;--bloom:#fff;--bloom2:#de7457;--deep:#b13a22;--band:#e1ecee;--band-ink:var(--ink);--band-muted:var(--muted);--btn:#14448f;
+  --f-script:"Marcellus",serif;--f-display:"Marcellus",serif;--f-body:"Crimson Pro",Georgia,serif}
+:root[data-skin=samt]{--paper:#141c17;--card:#1c261f;--ink:#f3e8d8;--muted:#c1b6a2;--gold:#e0b983;--gold-hi:#f8e1b8;--seal:#8a2b35;--line:#384539;--leaf:#5b7a5c;--leaf2:#8fa98b;--bloom:#f7dcd0;--bloom2:#d59284;--deep:#8a2b35;--band:#0e1410;--band-ink:var(--ink);--band-muted:var(--muted);--btn:#8a2434;color-scheme:dark;
+  --f-script:"Playfair Display",serif;--f-display:"Playfair Display",serif;--f-body:"Spectral",Georgia,serif}
+[data-paint=szene] .sec{text-align:center}
+[data-paint=szene] .stack,[data-paint=szene] .letter,[data-paint=szene] .frame,[data-paint=szene] .card,[data-paint=szene] .thanks{align-items:center;text-align:center;margin-inline:auto}
+[data-paint=szene] h2{letter-spacing:0}
+[data-paint=szene] .btnrow,[data-paint=szene] #rsvpBox{justify-content:center!important}
+[data-paint=szene] #yesPart,[data-paint=szene] #stepWrap{align-items:center!important;text-align:center!important}
+[data-paint=szene] .btn.solid,[data-paint=szene] .choice input:checked+label{background:var(--btn);border-color:var(--btn);color:#fff}
+[data-paint=szene] .btn.solid:hover{background:color-mix(in srgb,var(--btn) 85%,#000)}
+[data-paint=szene] .btn{border-color:var(--btn)}
+[data-paint=szene] .choice label,[data-paint=szene] input[type=text],[data-paint=szene] textarea{border-color:color-mix(in srgb,var(--ink) 38%,transparent)}
+[data-paint=szene] .timeline li{border-color:color-mix(in srgb,var(--ink) 16%,transparent)}
+[data-paint=szene] .timeline{max-width:400px;margin-inline:auto}
+[data-paint=szene] .count>div{align-items:center;padding-left:0}
+[data-paint=szene] .letter{padding-top:0}
+[data-paint=szene] .corner{display:none}
+[data-paint=szene] .own{width:100%;max-width:360px;aspect-ratio:4/5;object-fit:cover;margin:10px auto}
+/* Cover */
+[data-paint=szene] .cover{--col:max(100vw,calc(100svh*.5625));display:block;padding:0;min-height:max(100svh,600px);background:var(--paper)}
+[data-paint=szene] .sc-top,[data-paint=szene] .mound,[data-paint=szene] .cue{display:none}
+[data-paint=szene] .scene{position:absolute;inset:0;z-index:1;overflow:hidden}
+[data-paint=szene] .scene img{width:100%;height:100%;object-fit:cover;object-position:var(--pos,50% 100%);transform:scale(1.12);transform-origin:50% 80%}
+[data-paint=szene] .cover.go .scene img{animation:sceneIn 5s cubic-bezier(.15,.6,.2,1) forwards}
+@keyframes sceneIn{to{transform:none}}
+[data-paint=szene] .scene::after{content:"";position:absolute;inset:auto 0 0;height:16%;background:linear-gradient(transparent,var(--paper))}
+[data-paint=szene] .c-inner{display:block;width:100%;padding:calc(var(--ty,11svh) + env(safe-area-inset-top,0px)) 26px 0}
+[data-paint=szene] .c-text{align-items:center;padding:0;gap:0;width:100%}
+[data-paint=szene] .c-text .eyebrow{font-size:21px;color:var(--cs,var(--gold))}
+[data-paint=szene] .names{font:400 min(clamp(40px,min(14.5vw,8.4svh),84px),calc(var(--nw,80vw)/var(--nl,6)/var(--cw,.58)))/1.04 var(--f-display);letter-spacing:0;margin:10px 0 12px;color:var(--ct,var(--ink))}
+[data-paint=szene] .names .amp{font:italic 400 .5em/1.15 var(--f-body);color:var(--cs,var(--gold))}
+[data-paint=szene] .date-line{font:500 21px/1.3 var(--f-body);letter-spacing:.01em;text-transform:none;margin:0;color:var(--ct,var(--ink))}
+[data-paint=szene] .c-sub{font:italic 400 20px/1.3 var(--f-body);color:var(--ct,var(--muted))}
+/* Öffnung: gemaltes Tor */
+#opener.v-tor{background:transparent}
+#opener.v-tor .op-stage{position:absolute;inset:0;display:block}
+#opener.v-tor .op-stage>.op-to,#opener.v-tor .op-stage>.op-hint{display:none}
+.tor{position:absolute;inset:0;width:100%;height:100%;perspective:1500px;overflow:hidden;background:var(--paper);transition:background .3s .3s}
+.tor.open{background:transparent}
+.t-half{position:absolute;top:0;bottom:0;width:50.05%;overflow:hidden;will-change:transform}
+.t-half.l{left:0;transform-origin:0 50%}.t-half.r{right:0;transform-origin:100% 50%}
+.t-half img{position:absolute;top:0;width:100vw;height:100%;max-width:none;object-fit:cover}
+.t-half.l img{left:0}.t-half.r img{right:0}
+.tueren .t-half{transition:transform 2s cubic-bezier(.6,0,.2,1) .35s;box-shadow:0 0 40px rgba(30,20,10,.35)}
+.tueren.open .l{transform:rotateY(-108deg)}.tueren.open .r{transform:rotateY(108deg)}
+.vorhang .t-half{transition:transform 2.6s cubic-bezier(.55,0,.15,1) .35s}
+.vorhang.open .l{transform:translateX(-72%) scaleX(.3) skewX(4deg)}.vorhang.open .r{transform:translateX(72%) scaleX(.3) skewX(-4deg)}
+.nebel .t-half{transition:transform 2.6s cubic-bezier(.4,0,.2,1) .2s,opacity 1.9s .4s,filter 2s .2s}
+.nebel.open .t-half{opacity:0;filter:blur(18px)}.nebel.open .l{transform:translateX(-45%) scale(1.25)}.nebel.open .r{transform:translateX(45%) scale(1.25)}
+.plate{position:absolute;left:50%;top:var(--py,50%);translate:-50% -50%;width:min(76vw,330px);padding:26px 20px 22px;background:var(--emboss),var(--card);background-blend-mode:multiply;color:var(--ink);display:flex;flex-direction:column;gap:8px;align-items:center;text-align:center;box-shadow:0 14px 30px -12px rgba(20,12,6,.55);transition:opacity .5s,transform .7s cubic-bezier(.5,-.3,.6,1)}
+.tor.open .plate{opacity:0;transform:scale(1.12)}
+.p-to{font:italic 400 19px/1.3 var(--f-body);color:var(--muted)}
+.p-nm{font:400 min(32px,8.4vw)/1.15 var(--f-display)}
+.p-tap{font:400 17px/1.3 var(--f-body);color:var(--gold);animation:pulse 2.4s ease-in-out infinite}
+@media (min-width:700px){
+  [data-paint=szene] .names{--nw:520px}
+}
+@media (prefers-reduced-motion:reduce){[data-paint=szene] .scene img{transform:none}}
+
+/* Feinheiten je Karte */
+[data-paint=szene] .orn .aq,[data-paint=szene] footer .crest .aq{width:clamp(104px,30vw,140px);height:auto;aspect-ratio:46/58;object-fit:cover;border-radius:50%}
+[data-skin=pfingstrose] body,[data-skin=samt] body{background:var(--paper)}
+[data-skin=pfingstrose] .plate,[data-skin=samt] .plate{background:var(--card)}
+[data-skin=pfingstrose] .c-text{align-items:flex-start;text-align:left}
+[data-skin=pfingstrose] .names{align-items:flex-start;letter-spacing:-.02em}
+[data-skin=pfingstrose] .names .n2{padding-left:.7em}
+[data-skin=pfingstrose] .names .amp{padding-left:1.1em}
+[data-skin=pfingstrose] .orn .aq,[data-skin=samt] .orn .aq,[data-skin=pfingstrose] footer .aq,[data-skin=samt] footer .aq{border-radius:0;-webkit-mask-image:radial-gradient(closest-side,#000 62%,transparent);mask-image:radial-gradient(closest-side,#000 62%,transparent);width:clamp(150px,44vw,200px)}
+[data-skin=zitrone] .orn .aq,[data-skin=zitrone] footer .aq{border-radius:0;mix-blend-mode:multiply;-webkit-mask-image:radial-gradient(closest-side,#000 70%,transparent);mask-image:radial-gradient(closest-side,#000 70%,transparent)}
+/* Jade: Namen stehen auf einem Papierschild mitten im Baum */
+[data-skin=jade] .c-inner{padding-top:calc(19svh + env(safe-area-inset-top,0px))}
+[data-skin=jade] .c-text{width:min(76vw,340px);margin:0 auto;padding:54px 18px 46px;background:var(--emboss),var(--card);background-blend-mode:multiply;border-radius:50%/42%;box-shadow:0 18px 40px -18px rgba(40,50,20,.5)}
+[data-skin=jade] .names{--nw:58vw}
+[data-skin=toskana] .names{--cw:.68}
+[data-skin=toskana] .cover,[data-skin=segel] .cover{--cs:#7a3f0e}
+[data-skin=segel] .cover{--cs:#173f4c}
+[data-skin=rosengarten] .cover{--cs:#7c1d33;--ct:#53202f}
+/* Spitze: echte Klöppelspitze als Borte und Rahmen */
+[data-skin=spitze] body{background:var(--paper)}
+[data-skin=spitze] .cover{background:radial-gradient(120% 70% at 50% 38%,#a9bccc,#8fa6ba)}
+[data-skin=spitze] .scene::before{content:"";position:absolute;left:0;right:0;top:-34px;height:200px;background:url(img/spitze/borte.webp) 50% 100%/auto 200px repeat-x;filter:drop-shadow(0 6px 6px rgba(20,40,60,.22))}
+[data-skin=spitze] .scene::after{height:200px;bottom:-34px;background:url(img/spitze/borte.webp) 50% 100%/auto 200px repeat-x;transform:scaleY(-1);filter:drop-shadow(0 6px 6px rgba(20,40,60,.22))}
+[data-skin=spitze] .scene img{position:absolute;left:50%;top:50%;width:min(94vw,58svh);height:auto;translate:-50% -50%;object-fit:contain;filter:drop-shadow(0 6px 8px rgba(20,40,60,.25))}
+[data-skin=spitze] .cover{--cs:#13283b}
+[data-skin=spitze] .c-inner{position:absolute;inset:0;display:grid;place-items:center;padding:0}
+[data-skin=spitze] .c-text{width:min(60vw,37svh)}
+[data-skin=spitze] .names{--nw:56vw;--cw:.42;margin:4px 0 8px}
+[data-skin=spitze] .c-text .eyebrow,[data-skin=spitze] .date-line,[data-skin=spitze] .c-sub{font-weight:600}
+[data-skin=spitze] .orn .aq,[data-skin=spitze] footer .aq{width:min(70vw,300px);height:112px;aspect-ratio:auto;object-fit:cover;object-position:50% 100%;border-radius:0}
+[data-skin=spitze] .eyebrow,[data-skin=spitze] .p-tap{color:var(--ink)}
+[data-skin=spitze] .btn{border-color:var(--ink)}
+/* Iznik: die Fliesenborte passt sich als Rahmen jedem Bildschirm an */
+[data-skin=iznik] .scene{border:clamp(56px,16vw,92px) solid;border-image:url(img/iznik/tafel.webp) 17% round;background:var(--paper)}
+[data-skin=iznik] .scene::after,[data-skin=iznik] .scene img{display:none}
+[data-skin=iznik] .c-inner{position:absolute;inset:0;display:grid;place-items:center;padding:0}
+[data-skin=iznik] .c-text{width:62vw;max-width:420px}
+[data-skin=iznik] .names{--nw:60vw}
+/* Durchgang: man geht durch den Bogen hindurch */
+.durch .t-half{transition:transform 2.2s cubic-bezier(.6,0,.3,1) .1s,opacity 1.1s .9s}
+.durch .l{transform-origin:100% 66%}.durch .r{transform-origin:0 66%}
+.durch.open .t-half{transform:scale(3.4);opacity:0}
+[data-skin=rosengarten] .cover{--ty:7.5svh}
+[data-skin=rosengarten] .names{margin:6px 0 8px;--nw:70vw}
+[data-skin=zitrone] .scene::after{display:none}
+[data-skin=iznik] .c-text::before{content:"";width:min(38vw,170px);aspect-ratio:1.155;margin-bottom:24px;background:url(img/iznik/sechseck.webp) center/100% 100%;clip-path:polygon(25% 0,75% 0,100% 50%,75% 100%,25% 100%,0 50%)}
+[data-skin=spitze] .names{font-size:min(clamp(34px,13vw,76px),calc(var(--nw,56vw)/var(--nl,6)/.44))}
+[data-skin=spitze] .c-text .eyebrow{font-size:18px}
+[data-skin=spitze] .date-line{font-size:18px}
+[data-skin=spitze] .c-sub{font-size:17px}
+[data-skin=jade] .plate,[data-skin=rosengarten] .plate{border-radius:50%;padding:44px 26px 40px}
+[data-skin=iznik] .plate{padding:46px 40px 42px;border:22px solid;border-image:url(img/iznik/tafel.webp) 17% round}
+[data-skin=toskana] .plate{background:color-mix(in srgb,var(--card) 93%,transparent);border-radius:3px}
+[data-paint=szene] .strip{height:clamp(220px,42svh,420px);background:var(--st) var(--sp,50% 50%)/cover}
+[data-paint=szene] .orn.off{display:none}
+[data-skin=samt] .strip,[data-skin=iznik] .strip{background-size:min(100vw,560px) auto}
+[data-skin=spitze] .plate{background:var(--emboss),#fffdf8;background-blend-mode:multiply;--ink:#1c3448;--muted:#4a6073;--gold:#4a6073}
+[data-skin=spitze] h2{font-size:clamp(50px,14vw,68px)}
+[data-skin=spitze] h3,[data-skin=spitze] .letter .dear,[data-skin=spitze] .letter .sig{font-size:clamp(36px,10vw,46px)}
+[data-skin=spitze] .flip,[data-skin=spitze] .timeline time,[data-skin=spitze] .stepper output,[data-skin=spitze] .scratch .under b{font-family:var(--f-body)}
+[data-skin=spitze] body{font-weight:600}
+[data-skin=spitze] .orn{width:100vw;margin-inline:calc(50% - 50vw);max-width:none}
+[data-paint=szene][data-skin=spitze] .orn .aq,[data-paint=szene][data-skin=spitze] footer .crest .aq{width:100%;max-width:640px;height:130px;aspect-ratio:auto;border-radius:0;object-position:50% 100%;-webkit-mask-image:linear-gradient(90deg,transparent,#000 12% 88%,transparent);mask-image:linear-gradient(90deg,transparent,#000 12% 88%,transparent)}
+[data-paint=szene][data-skin=spitze] footer .crest{width:100%}
+/* Handys mit eingeblendeter Browserleiste: Text bleibt über dem Bild */
+@media (max-height:760px) and (orientation:portrait){
+  [data-paint=szene]:not([data-skin=spitze]) .names{font-size:min(clamp(34px,min(13vw,7svh),70px),calc(var(--nw,80vw)/var(--nl,6)/var(--cw,.58)));margin:4px 0 6px}
+  [data-paint=szene] .date-line{font-size:18px}
+  [data-paint=szene] .c-sub{font-size:15px}
+  [data-skin=pfingstrose] .cover,[data-skin=rosengarten] .cover,[data-skin=zitrone] .cover,[data-skin=samt] .cover{--ty:7svh}
+  [data-skin=pfingstrose] .c-sub,[data-skin=rosengarten] .c-sub,[data-skin=zitrone] .c-sub{margin-top:0}
+}
+@media (max-height:760px) and (orientation:portrait){
+  [data-paint=szene] .ctrl{gap:5px}
+  [data-paint=szene] .ctrl button{height:34px;min-width:34px;padding:0 8px;font-size:14px}
+}
+[data-skin=pfingstrose] .ctrl{left:auto;right:max(12px,env(safe-area-inset-right,0px))}
+/* Breite Bildschirme: Karte im Hochformat, dahinter dasselbe Bild unscharf */
+@media (min-aspect-ratio:4/5){
+  [data-paint=szene]:not([data-skin=spitze]):not([data-skin=iznik]) .cover{--w:calc(max(100svh,600px)*.6)}
+  [data-paint=szene]:not([data-skin=spitze]):not([data-skin=iznik]) .cover::before{content:"";position:absolute;inset:0;z-index:0;background:var(--cv) 50% 60%/cover;filter:blur(28px) brightness(.92);transform:scale(1.1)}
+  [data-paint=szene]:not([data-skin=spitze]):not([data-skin=iznik]) .scene{left:50%;right:auto;width:var(--w);margin-left:calc(var(--w)/-2);box-shadow:0 0 60px rgba(20,14,8,.35)}
+  [data-paint=szene]:not([data-skin=spitze]):not([data-skin=iznik]) .c-inner{width:var(--w);margin:0 auto}
+  [data-paint=szene]:not([data-skin=spitze]):not([data-skin=iznik]) .names{--nw:calc(var(--w)*.84)}
+  [data-paint=szene][data-skin=jade] .names{--nw:260px}
+  [data-paint=szene][data-skin=rosengarten] .names{font-size:min(7.4svh,calc(var(--nw)/var(--nl,6)/.58))}
+}
+@media (min-aspect-ratio:4/5){
+  [data-paint][data-skin=pfingstrose] .cover,[data-paint][data-skin=rosengarten] .cover,[data-paint][data-skin=zitrone] .cover{--ty:6svh}
+  [data-paint][data-skin=pfingstrose] .names,[data-paint][data-skin=rosengarten] .names,[data-paint][data-skin=zitrone] .names{font-size:min(6.8svh,calc(var(--nw)/var(--nl,6)/.58));margin:4px 0 6px}
+  [data-paint][data-skin=pfingstrose] .date-line,[data-paint][data-skin=rosengarten] .date-line,[data-paint][data-skin=zitrone] .date-line{font-size:19px}
+}
+@media (max-height:760px) and (orientation:portrait){[data-paint][data-skin=rosengarten] .cover{--ty:5svh}}
+.scratch{user-select:none;-webkit-user-select:none}
 </style>
 
 <div id="app"></div>
@@ -420,14 +732,38 @@ if (PREVIEW) {
 }
 /* Gestaltung: opener gate|seal|velvet, skin salbei|nacht|rose|sand, effect blaetter|gold|aus */
 const S = Object.assign({opener:"gate", skin:"salbei", effect:"blaetter"}, C.style);
-if (C.demo) { try { Object.assign(S, JSON.parse(localStorage.getItem("demoStyle")) || {}); } catch {} }
+if (C.demo) { const mu = new URLSearchParams(location.search).get("muster");
+  if (mu) try { localStorage.setItem("demoStyle", JSON.stringify({skin:mu, opener:mu === "aquarell" ? "kuvert" : "tor", effect:"aus"})); history.replaceState(null, "", location.pathname + location.hash); } catch {}
+  try { Object.assign(S, JSON.parse(localStorage.getItem("demoStyle")) || {}); } catch {} }
 document.documentElement.dataset.skin = S.skin;
+/* Muster „Aquarell“: gemalte Bilder statt gezeichneter SVG-Blumen */
+const SCENES = {
+  pfingstrose:{fonts:"Bodoni+Moda:ital,opsz,wght@0,6..96,400;1,6..96,400&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400", tor:"vorhang"},
+  jade:{fonts:"Forum&family=Alegreya:ital,wght@0,400;0,500;1,400", tor:"tueren"},
+  rosengarten:{fonts:"Gloock&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400", tor:"tueren"},
+  segel:{fonts:"Marcellus&family=Crimson+Pro:ital,wght@0,400;0,500;1,400", tor:"nebel"},
+  toskana:{fonts:"Cormorant+SC:wght@500&family=Alegreya:ital,wght@0,400;0,500;1,400", tor:"durch"},
+  zitrone:{fonts:"Gloock&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400", tor:"tueren"},
+  spitze:{fonts:"Imperial+Script&family=Cormorant:ital,wght@0,500;0,600;1,500", tor:"tueren"},
+  iznik:{fonts:"Marcellus&family=Crimson+Pro:ital,wght@0,400;0,500;1,400", tor:"tueren"},
+  samt:{fonts:"Playfair+Display:ital,wght@0,400;1,400&family=Spectral:ital,wght@0,400;0,500;1,400", tor:"vorhang"}
+};
+const SC = SCENES[S.skin] || null;
+const SCM = i => S.skin === "spitze" ? "borte" : S.skin === "iznik" ? "f" + i : "m" + i;
+const AQ = !!SC || S.skin === "aquarell";
+if (AQ) document.documentElement.dataset.paint = SC ? "szene" : "aquarell";
+if (SC) {
+  if (!["tor","kuvert"].includes(C.style?.opener) || S.opener === "gate") S.opener = "tor";
+  const l = document.createElement("link"); l.rel = "stylesheet"; l.href = "https://fonts.googleapis.com/css2?family=" + SC.fonts + "&display=swap"; document.head.append(l);
+} else if (S.opener === "tor") S.opener = "gate";
+const aqSrc = n => window.AQ_IMG?.[n] || `img/${S.skin}/${n}.webp`;
+const aqImg = (n, cls = "") => `<img class="aq ${cls}" src="${aqSrc(n)}" alt="">`;
 
 /* ---------- Texte DE / TR ---------- */
 const T = {
   de:{tap:"Tippen zum Öffnen",forYou:"Für",dear:"Liebe/r",with:"In Liebe",
       days:"Tage",hours:"Stunden",mins:"Minuten",secs:"Sekunden",countEyebrow:"Bis zum großen Tag",countDone:"Heute ist der Tag!",
-      scratchEyebrow:"Unser Datum",scratchHint:"Rubbel das Gold frei",
+      scratchEyebrow:"Unser Datum",scratchHint:SC?"Streicht das Bild frei":AQ?"Streicht die Blumen zur Seite":"Rubbel das Gold frei",
       videoEyebrow:"Eine persönliche Nachricht",videoTitle:"Von uns für euch",gallery:"Unsere Momente",
       schedule:"Ablauf",places:"Ort & Anfahrt",route:"Route planen",apple:"Apple Karten",
       dress:"Dresscode",gifts:"Geschenke",copy:"IBAN kopieren",copied:"Kopiert",holder:"Kontoinhaber",wish:"Wunschliste",
@@ -444,7 +780,7 @@ const T = {
       dearAll:"Liebe Familie, liebe Freunde",toAllS:"Für",toAllB:"unsere Liebsten",made:"Eigene Einladung kostenlos erstellen"},
   tr:{tap:"Açmak için dokunun",forYou:"Sayın",dear:"Sevgili",with:"Sevgilerimizle",
       days:"Gün",hours:"Saat",mins:"Dakika",secs:"Saniye",countEyebrow:"Büyük güne kalan",countDone:"Büyük gün bugün!",
-      scratchEyebrow:"Tarihimiz",scratchHint:"Altını kazıyın",
+      scratchEyebrow:"Tarihimiz",scratchHint:SC?"Resmi parmağınızla silin":AQ?"Çiçekleri kenara çekin":"Altını kazıyın",
       videoEyebrow:"Kişisel bir mesaj",videoTitle:"Bizden size",gallery:"Anlarımız",
       schedule:"Program",places:"Yer & Ulaşım",route:"Yol tarifi",apple:"Apple Haritalar",
       dress:"Kıyafet",gifts:"Hediyeler",copy:"IBAN'ı kopyala",copied:"Kopyalandı",holder:"Hesap sahibi",wish:"Dilek listesi",
@@ -481,7 +817,17 @@ const L = o => (o && typeof o === "object") ? (o[lang] || o.de || Object.values(
 const t = k => T[lang][k];
 const date = new Date(C.date);
 const loc = () => lang === "tr" ? "tr-TR" : "de-DE";
-const fmtDate = (d, o) => new Intl.DateTimeFormat(loc(), o).format(d);
+/* Uhrzeit am Ort der Feier. Baukasten-Karten speichern UTC und die Ortszeit in meta.time, Verwaltungs-Karten den Versatz im Datum. */
+const wall = (() => {
+  const s = String(C.date || ""), t = C.meta?.time;
+  if (/[+-]\d\d:\d\d$/.test(s) || /T[\d:.]+$/.test(s)) return new Date(s.slice(0, 16) + ":00Z");
+  if (/^\d\d:\d\d$/.test(t || "") && !isNaN(date)) {
+    const w = new Date(date.toISOString().slice(0, 11) + t + ":00Z"), d = w - date;
+    return new Date(+w + (d > 14 * 36e5 ? -864e5 : d < -12 * 36e5 ? 864e5 : 0));
+  }
+  return new Date(date - date.getTimezoneOffset() * 6e4);
+})();
+const fmtDate = (d, o) => d === date && !isNaN(wall) ? new Intl.DateTimeFormat(loc(), {...o, timeZone:"UTC"}).format(wall) : new Intl.DateTimeFormat(loc(), o).format(d);
 const rsvpKey = "rsvp:" + C.id + ":" + token;
 if (BE && SERVER && !guest?.open) store.set(rsvpKey, SERVER.rsvp || null);
 const ini = (C.couple?.initials || ((C.couple?.a||"")[0]||"") + "&" + ((C.couple?.b||"")[0]||"")).split("&").map(x=>x.trim());
@@ -500,7 +846,7 @@ if (!guest) {
    FLORA: zeichnet Zweige, Blätter, Rosen und Beeren als SVG.
    Jede Komposition wächst animiert, sobald ihr Container .play bekommt.
    ================================================================ */
-const Flora = (() => {
+let Flora = (() => {
   let seed = 11, uid = 0;
   const rnd = () => { seed |= 0; seed = seed + 0x6D2B79F5 | 0; let x = Math.imul(seed ^ seed >>> 15, 1 | seed); x = x + Math.imul(x ^ x >>> 7, 61 | x) ^ x; return ((x ^ x >>> 14) >>> 0) / 4294967296; };
   const R = (a, b) => a + rnd() * (b - a);
@@ -626,9 +972,16 @@ const Flora = (() => {
   };
   return {wreath, sprig, divider, ring, swag, mound};
 })();
-const orn = (n = 3) => `<div class="orn flora" data-fl>${Flora.divider(n)}</div>`;
+if (AQ) {
+  const pick = {5:["graeser"], 22:["zweig","w"], 27:["zweig","w"], 31:["graeser"], 33:["knospen"], 4:["olive","w"], 6:["rose-rosa"], 8:["olive","w"], 10:["knospen","h"], 12:["zweig","w"], 14:["rose-taupe"], 16:["graeser","h"], 18:["olive","w"], 20:["knospen","h"]};
+  /* Szenen-Muster: drei gemalte Motive je Karte wechseln sich ab */
+  const one = SC ? n => aqImg(SCM(n / 2 % 3 | 0)) : n => aqImg(...(pick[n] || ["zweig","w"]));
+  Flora = {sprig:one, divider:one, ring:() => "", swag:() => "", wreath:() => "", mound:() => SC ? "" : aqImg("gesteck") + aqImg("gesteck", "g2")};
+}
+const orn = (n = 3) => SC && [4, 10, 12, 16, 18].includes(n) ? "" : `<div class="orn flora" data-fl>${Flora.divider(n)}</div>`;
 /* Kronleuchter in Gold mit flackernden Kerzen und Kristallen */
 const chandelier = () => {
+  if (AQ) return "";
   const arm = x => { const m = 160 - x; return `<path d="M80 126C${x<80?66:94} 146 ${x<80?x+6:x-6} 150 ${x} 126V112"/><path d="M${m} 112V126C${m<80?m+6:m-6} 150 ${m<80?66:94} 146 80 126"/>`; };
   const candle = (x, y, i) => `<path d="M${x-7} ${y+1}h14l-2.5 4h-9z" fill="url(#chg)" stroke="none"/><rect x="${x-2.8}" y="${y-17}" width="5.6" height="18" rx="1" fill="#fbf6ea" stroke="none"/>
     <circle class="glow" cx="${x}" cy="${y-22}" r="12" fill="url(#chf)" stroke="none" style="animation-delay:-${i*.4}s"/><path class="flame" d="M${x} ${y-28}c2.4 3.4 2.6 6 0 8.4c-2.6-2.4-2.4-5 0-8.4z" fill="#ffe08a" stroke="none" style="animation-delay:-${i*.3}s"/>`;
@@ -683,19 +1036,20 @@ const appleUrl = a => "https://maps.apple.com/?q=" + encodeURIComponent(a);
 
 function render(){
   document.documentElement.lang = lang;
-  const sec = [], cover = safeUrl(C.photos?.cover), gal = (C.photos?.gallery || []).map(safeUrl).filter(Boolean);
+  const sec = [], own = safeUrl(C.photos?.cover), cover = SC ? "" : own, gal = (C.photos?.gallery || []).map(safeUrl).filter(Boolean);
   const weekday = fmtDate(date, {weekday:"long"});
 
-  sec.push(`<section class="cover${cover?" has-photo":""}" id="cover">
+  sec.push(`<section class="cover${cover?" has-photo":""}" id="cover"${SC && !["spitze","iznik"].includes(S.skin) ? ` style="--cv:url(${esc(new URL(aqSrc("cover"), location.href).href)})"` : ""}>
     ${cover?`<div class="photo"><img src="${esc(cover)}" alt=""></div>`:""}
     <div class="sc-top" data-par=".45"><div class="swag"><div class="swag-in flora" data-fl data-manual>${Flora.swag()}</div></div>
       <div class="chand"><div class="chand-in">${chandelier()}</div></div></div>
+    ${SC?`<div class="scene" data-par=".22"><img src="${aqSrc(S.skin === "spitze" ? "rahmen" : S.skin === "iznik" ? "tafel" : "cover")}" alt=""></div>`:""}
     <canvas id="petals" aria-hidden="true"></canvas>
     <div class="c-inner" data-par=".28">
       <div class="c-text">
         <div class="eyebrow lt">${split(L(C.headline))}</div>
-        <h1 class="names"><span class="n1">${esc(C.couple.a)}</span><span class="amp">&amp;</span><span class="n2">${esc(C.couple.b)}</span></h1>
-        <div class="date-line lt">${split(fmtDate(date,{day:"2-digit",month:"2-digit",year:"numeric"}).replace(/\./g," · "))}</div>
+        <h1 class="names" style="--nl:${Math.max(4, C.couple.a.length, C.couple.b.length)}"><span class="n1">${esc(C.couple.a)}</span><span class="amp">&amp;</span><span class="n2">${esc(C.couple.b)}</span></h1>
+        <div class="date-line lt">${split(AQ ? fmtDate(date,{day:"numeric",month:"long",year:"numeric"}) : fmtDate(date,{day:"2-digit",month:"2-digit",year:"numeric"}).replace(/\./g," · "))}</div>
         <div class="c-sub">${esc(weekday)}</div>
       </div>
     </div>
@@ -704,8 +1058,9 @@ function render(){
 
   sec.push(`<section class="sec rv snap"><div class="wrap"><div class="letter">${corners(5,9)}
       <div class="stack" style="gap:16px">
-        <div class="dear">${guest.open ? t("dearAll") : t("dear") + " " + esc(guest.name)},</div>
+        <div class="dear">${guest.open ? t("dearAll") : (lang === "de" && /^familie\b|\bund\b|&/i.test(guest.name) ? "Liebe" : t("dear")) + " " + esc(guest.name)},</div>
         ${L(C.intro)?`<p>${esc(L(C.intro))}</p>`:""}
+        ${SC&&own?`<img class="own" src="${esc(own)}" alt="">`:""}
         <div class="hint" style="margin-top:6px">${t("with")}</div>
         <div class="sig">${esc(C.couple.a)} &amp; ${esc(C.couple.b)}</div>
       </div></div></div></section>`);
@@ -717,7 +1072,7 @@ function render(){
   sec.push(`<section class="sec rv"><div class="wrap stack">${orn(6)}
       <div class="eyebrow">${t("scratchEyebrow")}</div>
       <div class="scratch" id="scratch"><div class="flora" data-fl>${Flora.ring()}</div><div class="under">
-        <span>${esc(fmtDate(date,{month:"long"}))}</span><b>${date.getDate()}</b><span>${date.getFullYear()}</span></div>
+        <span>${esc(fmtDate(date,{month:"long"}))}</span><b>${wall.getUTCDate()}</b><span>${wall.getUTCFullYear()}</span></div>
         <canvas aria-label="${t("scratchHint")}"></canvas></div>
       <p class="hint">${t("scratchHint")}</p></div></section>`);
 
@@ -737,6 +1092,7 @@ function render(){
   if (gal.length) sec.push(`<section class="sec rv"><div class="wrap stack">${orn(10)}<h2>${t("gallery")}</h2></div>
       <div class="gallery">${gal.map(u=>`<figure><img src="${esc(u)}" alt="" loading="lazy"></figure>`).join("")}</div></section>`);
 
+  if (SC && C.venues?.length) sec.push(`<div class="strip" style="--st:url(${esc(new URL(aqSrc("tor"), location.href).href)})" aria-hidden="true"></div>`);
   if (C.venues?.length) sec.push(`<section class="sec rv"><div class="wrap stack">${orn(12)}<h2>${t("places")}</h2>
       <div class="cards">${C.venues.map(v=>`<div class="card"><div class="eyebrow">${esc(L(v.label))}</div>
         <h3>${esc(v.name)}</h3><div class="addr">${esc(v.address)}</div>${v.note&&L(v.note)?`<div class="hint">${esc(L(v.note))}</div>`:""}
@@ -766,7 +1122,7 @@ function render(){
       ${C.rsvp?.deadline?`<p class="hint">${t("deadline")} ${esc(fmtDate(new Date(C.rsvp.deadline+"T12:00:00"),{day:"numeric",month:"long",year:"numeric"}))}</p>`:""}
       <div id="rsvpBox" style="width:100%;display:flex;justify-content:center"></div></div></section>`);
 
-  sec.push(`<footer><div class="wrap stack"><div class="crest"><span>${esc(ini.join("&"))}</span></div>
+  sec.push(`<footer><div class="wrap stack"><div class="crest">${AQ ? aqImg(SC ? SCM(0) : "rose-taupe") : `<span>${esc(ini.join("&"))}</span>`}</div>
       <div class="script">${t("seeYou")}</div>
       ${C.contact?.name?`<div>${t("contact")} ${esc(C.contact.name)}${C.contact.phone?`<br><span style="user-select:all">${esc(C.contact.phone)}</span>`:""}</div>`:""}
       ${SERVER?.free||PREVIEW?`<a class="made" href="start.html" target="_blank" rel="noopener">${t("made")}</a>`:""}
@@ -775,8 +1131,8 @@ function render(){
   const langBtns = ["de","tr"].map(l=>`<button type="button" data-lang="${l}" aria-pressed="${l===lang}">${l.toUpperCase()}</button>`).join("");
   const opt = (id, list) => `<select data-style="${id}" aria-label="${id}">${list.map(([v,l])=>`<option value="${v}"${S[id]===v?" selected":""}>${l}</option>`).join("")}</select>`;
   const demoBar = C.demo ? `<div class="demo"><span>${t("preview")}</span><select id="demoGuest" aria-label="Gast">${tokens.map(k=>`<option value="${esc(k)}"${k===token?" selected":""}>${esc(C.guests[k].name)}</option>`).join("")}</select>
-    ${opt("opener",[["kuvert","Kuvert Vollbild"],["gate","Klappkarte"],["seal","Wachssiegel"],["velvet","Samt & Gold"]])}
-    ${opt("skin",[["salbei","Salbei"],["nacht","Nachtgrün"],["rose","Rosé"],["sand","Sand"]])}
+    ${opt("opener",[["kuvert","Kuvert Vollbild"],["gate","Klappkarte"],["seal","Wachssiegel"],["velvet","Samt & Gold"],["tor","Gemaltes Tor"]])}
+    ${opt("skin",[["salbei","Salbei"],["nacht","Nachtgrün"],["rose","Rosé"],["sand","Sand"],["aquarell","Aquarell"],["pfingstrose","Pfingstrosen"],["jade","Jadegarten"],["rosengarten","Rosengarten"],["segel","Segel"],["toskana","Toskana"],["zitrone","Zitronen"],["spitze","Spitze"],["iznik","Iznik"],["samt","Samt & Rosen"]])}
     ${opt("effect",[["blaetter","Blütenblätter"],["gold","Goldstaub"],["aus","Ohne"]])}</div>` : "";
 
   app.innerHTML = `
@@ -881,13 +1237,14 @@ function scratch(box){
   ctx.strokeStyle="rgba(90,65,20,.35)"; ctx.lineWidth=1*dpr; ctx.beginPath(); ctx.arc(cv.width/2,cv.height/2,cv.width/2-8*dpr,0,7); ctx.stroke();
   ctx.fillStyle="rgba(80,58,18,.6)"; ctx.font=`${46*dpr}px "Pinyon Script", cursive`; ctx.textAlign="center"; ctx.textBaseline="middle";
   ctx.fillText(ini.join(" & "), cv.width/2, cv.height/2);
+  if (AQ) { const im = new Image(); im.onload = () => { ctx.globalCompositeOperation = "source-over"; ctx.drawImage(im, 0, 0, cv.width, cv.height); if (SC) return; ctx.globalCompositeOperation = "multiply"; ctx.fillStyle = "#f3eee1"; ctx.fillRect(0, 0, cv.width, cv.height); }; im.src = aqSrc("rubbel"); }
   let down=false, lastP=null, n=0;
   const pos = e => { const r=cv.getBoundingClientRect(); return [(e.clientX-r.left)*dpr,(e.clientY-r.top)*dpr]; };
-  const draw = p => { ctx.globalCompositeOperation="destination-out"; ctx.lineWidth=36*dpr; ctx.lineCap="round";
+  const draw = p => { ctx.globalCompositeOperation="destination-out"; ctx.strokeStyle="#000"; ctx.lineWidth=(AQ?52:36)*dpr; ctx.lineCap="round";
     ctx.beginPath(); ctx.moveTo(...(lastP||p)); ctx.lineTo(...p); ctx.stroke(); lastP=p; if (++n % 12 === 0) check(); };
   const check = () => { const d = ctx.getImageData(0,0,cv.width,cv.height).data; let clear=0;
     for (let i=3;i<d.length;i+=64) if (d[i]===0) clear++;
-    if (clear/(d.length/64) > .6) { box.classList.add("done"); store.set("scratched:"+C.id,true); confetti(box); } };
+    if (clear/(d.length/64) > (AQ ? .45 : .6)) { box.classList.add("done"); store.set("scratched:"+C.id,true); confetti(box); } };
   cv.addEventListener("pointerdown", e=>{ down=true; lastP=null; cv.setPointerCapture(e.pointerId); draw(pos(e)); });
   cv.addEventListener("pointermove", e=>{ if(down) draw(pos(e)); });
   ["pointerup","pointercancel"].forEach(ev=>cv.addEventListener(ev,()=>{ down=false; lastP=null; check(); }));
@@ -1031,7 +1388,8 @@ function opener(){
       <circle r="31" fill="none" stroke="rgba(0,0,0,.22)" stroke-width="1.2"/><circle r="28" fill="none" stroke="rgba(255,255,255,.16)" stroke-width=".8"/>
       <text y="9" text-anchor="middle" font-family="Pinyon Script, cursive" font-size="27" fill="rgba(0,0,0,.28)">${mono}</text>
       <text y="8" text-anchor="middle" font-family="Pinyon Script, cursive" font-size="27" fill="rgba(255,235,215,.6)">${mono}</text></svg></div>`;
-  const kw = `<div class="kw"><svg viewBox="-60 -60 120 120"><defs>
+  if (AQ) document.documentElement.style.setProperty("--futter", `url("${new URL(aqSrc("rubbel"), location.href)}")`);
+  const kw = AQ ? `<div class="kw">${aqImg(SC ? SCM(0) : "rose-rosa")}</div>` : `<div class="kw"><svg viewBox="-60 -60 120 120"><defs>
       <radialGradient id="kwg" cx="38%" cy="32%" r="80%"><stop offset="0" style="stop-color:color-mix(in srgb,var(--wax) 55%,#fff)"/><stop offset=".55" style="stop-color:var(--wax)"/><stop offset="1" style="stop-color:color-mix(in srgb,var(--wax) 72%,#000)"/></radialGradient>
       <filter id="kwf" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur in="SourceAlpha" stdDeviation="3" result="b"/>
         <feSpecularLighting in="b" surfaceScale="5" specularConstant=".75" specularExponent="16" lighting-color="#fff" result="sp"><fePointLight x="-50" y="-80" z="110"/></feSpecularLighting>
@@ -1043,7 +1401,11 @@ function opener(){
         <path d="M-26 14C-30 0-26-14-15-24"/><path d="M26 14C30 0 26-14 15-24"/>
         ${[-20,-6,8].map((y,i)=>`<path d="M${-27+i*2} ${y+6}q-7-2-9-9q7 1 9 9zM${27-i*2} ${y+6}q7-2 9-9q-7 1-9 9z"/>`).join("")}
         <text y="10" text-anchor="middle" font-family="Pinyon Script, cursive" font-size="30" fill="${c}" stroke="none">${mono}</text></g>`).join("")}</g></svg></div>`;
-  const card = S.opener === "kuvert"
+  /* Gemaltes Tor: ein Bild in zwei Hälften, dahinter liegt die Cover-Szene */
+  const half = k => `<div class="t-half ${k}"><img src="${aqSrc("tor")}" alt=""></div>`;
+  const card = S.opener === "tor"
+    ? `<button class="op-btn tor ${SC.tor}" id="opBtn" type="button" aria-label="${t("tap")}">${half("l")}${half("r")}<span class="plate"><span class="p-to">${guest.open ? t("toAllS") + " " + t("toAllB") : t("forYou") + " " + esc(guest.name)}</span><span class="p-nm">${names}</span><span class="p-tap">${t("tap")}</span></span></button>`
+    : S.opener === "kuvert"
     ? `<button class="op-btn kv" id="opBtn" type="button" aria-label="${t("tap")}">
         <div class="kv-back"></div>
         <div class="kv-card"><div class="flora" data-fl>${Flora.divider(22)}</div><div class="script">${names}</div><div class="eyebrow">${esc(fmtDate(date,{day:"2-digit",month:"2-digit",year:"numeric"}))}</div></div>
@@ -1075,7 +1437,7 @@ function opener(){
     if (S.opener==="velvet") goldDust($("#dust"));
     const done = () => { ov.classList.add("gone"); document.body.classList.remove("locked"); };
     if (reduced) { done(); startCover(); setTimeout(()=>ov.remove(), 1200); return; }
-    if (S.opener === "gate") {
+    if (S.opener === "gate" || S.opener === "tor") {
       /* Türen öffnen sich direkt auf die Szene dahinter */
       setTimeout(()=>{ ov.classList.add("see"); startCover(); }, 650);
       setTimeout(done, 1950); setTimeout(()=>ov.remove(), 3300); return;

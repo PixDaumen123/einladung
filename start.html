@@ -42,26 +42,12 @@ nav .btn{min-height:40px;padding:8px 16px;font-size:15px}
 .hero p.lead{font-size:19px;color:var(--muted);max-width:520px}
 .cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
 .checks{display:flex;gap:18px;flex-wrap:wrap;margin-top:22px;color:var(--muted);font-size:15px}
-.checks span::before{content:"✓ ";color:#3c7a4a}
-/* Telefon mit animiertem Kuvert */
+.checks span::before{content:none}
+/* Telefon mit wechselnden Karten */
 .phone{width:min(300px,78vw);aspect-ratio:9/18.5;margin:auto;border-radius:42px;background:#1d221f;padding:11px;box-shadow:0 30px 60px rgba(30,40,32,.25);position:relative}
 .screen{width:100%;height:100%;border-radius:32px;overflow:hidden;background:#f2f1ec;position:relative;display:grid;place-items:center}
-.env{width:78%;aspect-ratio:1.45;position:relative;perspective:800px;animation:float 5s ease-in-out infinite}
-@keyframes float{50%{transform:translateY(-8px)}}
-.env .back,.env .front,.env .flap{position:absolute;inset:0}
-.env .back{background:#e7e1d2;border-radius:6px}
-.env .letter{position:absolute;left:7%;right:7%;top:8%;bottom:8%;background:#fffdf8;border-radius:4px;display:grid;place-items:center;text-align:center;animation:rise 6s ease-in-out infinite;box-shadow:0 2px 6px rgba(0,0,0,.08)}
-.env .letter b{font-family:var(--f-s);font-weight:400;font-size:26px;color:#2b3a31;display:block}
-.env .letter small{font-size:9px;letter-spacing:.25em;color:var(--gold)}
-@keyframes rise{0%,25%{transform:translateY(0)}45%,80%{transform:translateY(-58%)}100%{transform:translateY(0)}}
-.env .front{background:linear-gradient(to top right,#efe9db 50%,transparent 50.5%) left/50.5% 100% no-repeat,linear-gradient(to top left,#ebe4d4 50%,transparent 50.5%) right/50.5% 100% no-repeat;border-radius:6px;z-index:2}
-.env .flap{transform-origin:top;background:linear-gradient(to bottom,#e2dac6,#e9e2d1);clip-path:polygon(0 0,100% 0,50% 58%);z-index:3;animation:flap 6s ease-in-out infinite}
-@keyframes flap{0%,15%{transform:rotateX(0)}30%,85%{transform:rotateX(180deg);z-index:0}100%{transform:rotateX(0)}}
-.env .seal{position:absolute;left:50%;top:52%;width:34px;height:34px;margin:-17px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#a5505d,#7a2e3a 60%,#5c1f2a);z-index:4;animation:seal 6s ease-in-out infinite;display:grid;place-items:center;color:rgba(255,230,210,.7);font-family:var(--f-s);font-size:14px}
-@keyframes seal{0%,12%{opacity:1;transform:scale(1)}20%,90%{opacity:0;transform:scale(.6)}100%{opacity:1}}
-.leaf{position:absolute;width:120px;opacity:.9}
-.petal{position:absolute;width:10px;height:6px;border-radius:50%;background:#ead2c9;animation:fall linear infinite;top:-10px}
-@keyframes fall{to{transform:translateY(640px) rotate(540deg)}}
+.screen img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;animation:wechsel 16s ease-in-out infinite}
+@keyframes wechsel{0%,22%{opacity:1}28%,94%{opacity:0}100%{opacity:1}}
 section{padding:70px 0}
 .sec-h{text-align:center;max-width:640px;margin:0 auto 40px;display:flex;flex-direction:column;gap:12px}
 .sec-h h2{font-size:clamp(34px,5vw,48px)}
@@ -73,15 +59,12 @@ section{padding:70px 0}
 .step h3{font-size:25px}
 .step p{color:var(--muted);font-size:16px}
 .designs{display:grid;gap:14px;grid-template-columns:repeat(2,1fr)}
-@media(min-width:760px){.designs{grid-template-columns:repeat(4,1fr)}}
-.d{border-radius:18px;aspect-ratio:3/4;position:relative;overflow:hidden;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;box-shadow:0 2px 10px rgba(0,0,0,.06);text-decoration:none}
-.d .s{font-family:var(--f-s);font-size:34px}
-.d .l{position:absolute;bottom:14px;font-size:11px;letter-spacing:.2em;text-transform:uppercase;opacity:.75}
-.d::before{content:"";position:absolute;inset:12px;border:1px solid currentColor;opacity:.18;border-radius:10px}
+@media(min-width:760px){.designs{grid-template-columns:repeat(5,1fr)}}
+.d{text-decoration:none;display:flex;flex-direction:column;gap:10px;text-align:center;font-family:var(--f-d);font-size:21px}
+.d img{width:100%;height:auto;aspect-ratio:9/16;object-fit:cover;border-radius:14px;box-shadow:0 8px 24px rgba(30,40,32,.14)}
 .feat{display:grid;gap:16px}
 @media(min-width:760px){.feat{grid-template-columns:repeat(3,1fr)}}
 .f{display:flex;gap:14px;align-items:flex-start;padding:8px}
-.f .i{flex:none;width:46px;height:46px;border-radius:14px;background:#e9e5da;display:grid;place-items:center;font-size:22px}
 .f b{display:block;font-weight:500}
 .f p{color:var(--muted);font-size:15px}
 .band{background:var(--accent);color:#f3efe4;border-radius:28px;padding:50px 24px;text-align:center;display:flex;flex-direction:column;gap:18px;align-items:center}
@@ -95,10 +78,10 @@ details p{color:var(--muted);padding-bottom:14px}
 footer{padding:40px 0 60px;text-align:center;color:var(--muted);font-size:14px}
 .rv{opacity:0;transform:translateY(24px);transition:opacity .8s ease,transform .8s ease}
 .rv.in{opacity:1;transform:none}
-@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}.screen img:first-child{opacity:1}}
 </style>
 
-<nav class="top"><div class="wrap"><a class="brand" href="start.html"><i>✦</i> Einladung</a><span class="sp"></span>
+<nav class="top"><div class="wrap"><a class="brand" href="start.html">Einladung</a><span class="sp"></span>
   <a class="btn" href="app.html#anmelden" id="navIn">Anmelden</a></div></nav>
 
 <header class="hero"><div class="wrap">
@@ -110,38 +93,47 @@ footer{padding:40px 0 60px;text-align:center;color:var(--muted);font-size:14px}
     <div class="checks"><span>100 % kostenlos</span><span>Ohne App</span><span>In 5 Minuten fertig</span></div>
   </div>
   <div><div class="phone"><div class="screen" id="scr">
-    <div class="env"><div class="back"></div><div class="letter"><div><small>WIR HEIRATEN</small><b>Ayşe &amp; Mehmet</b><small>12 · 06 · 2027</small></div></div><div class="front"></div><div class="flap"></div><div class="seal">A&amp;M</div></div>
+    <img src="img/muster/jade.webp" alt="" width="390" height="693" style="animation-delay:0s">
+    <img src="img/muster/segel.webp" alt="" width="390" height="693" style="animation-delay:-4s">
+    <img src="img/muster/zitrone.webp" alt="" width="390" height="693" style="animation-delay:-8s">
+    <img src="img/muster/toskana.webp" alt="" width="390" height="693" style="animation-delay:-12s">
   </div></div></div>
 </div></header>
 
 <section id="so"><div class="wrap">
   <div class="sec-h rv"><div class="eyebrow">So einfach geht's</div><h2>In drei Schritten zur Einladung</h2></div>
   <div class="steps">
-    <div class="step rv"><div class="n">1</div><h3>Design wählen</h3><p>Kuvert mit Wachssiegel, Klappkarte oder Samt und Gold. Dazu vier Farbwelten und sanfte Effekte.</p></div>
+    <div class="step rv"><div class="n">1</div><h3>Design wählen</h3><p>Zehn gemalte Karten mit eigener Öffnung, vom Jadegarten bis zum Samtvorhang. Dazu neun schlichte Muster.</p></div>
     <div class="step rv"><div class="n">2</div><h3>Persönlich machen</h3><p>Eure Namen, Datum, Ablauf, Orte und Fotos. Ihr seht jede Änderung sofort in der Vorschau.</p></div>
     <div class="step rv"><div class="n">3</div><h3>Link verschicken</h3><p>Ein Link für alle Gäste. Per WhatsApp teilen, Zusagen sammeln, per E-Mail benachrichtigt werden.</p></div>
   </div>
 </div></section>
 
 <section style="padding-top:20px"><div class="wrap">
-  <div class="sec-h rv"><div class="eyebrow">Muster</div><h2>Designs für jeden Geschmack</h2><p>Jedes Design lässt sich frei kombinieren.</p></div>
+  <div class="sec-h rv"><div class="eyebrow">Muster</div><h2>Designs für jeden Geschmack</h2><p>Tippt eine Karte an und öffnet sie, wie eure Gäste sie sehen.</p></div>
   <div class="designs">
-    <a class="d rv" href="app.html#registrieren" style="background:#f2f1ec;color:#2b3a31"><span class="s">Salbei-Garten</span><span class="l">Kuvert</span></a>
-    <a class="d rv" href="app.html#registrieren" style="background:#f6eeec;color:#43292f"><span class="s">Rosé-Romantik</span><span class="l">Wachssiegel</span></a>
-    <a class="d rv" href="app.html#registrieren" style="background:#142019;color:#f1e8d2"><span class="s" style="color:#d6b46a">Nachtgold</span><span class="l">Samt &amp; Gold</span></a>
-    <a class="d rv" href="app.html#registrieren" style="background:#f1ebe0;color:#2f2a23"><span class="s">Sand &amp; Leinen</span><span class="l">Klappkarte</span></a>
+    <a class="d rv" href="demo.html?muster=pfingstrose" target="_blank" rel="noopener"><img src="img/muster/pfingstrose.webp" alt="Muster Pfingstrosen" loading="lazy" width="390" height="693"><span>Pfingstrosen</span></a>
+    <a class="d rv" href="demo.html?muster=jade" target="_blank" rel="noopener"><img src="img/muster/jade.webp" alt="Muster Jadegarten" loading="lazy" width="390" height="693"><span>Jadegarten</span></a>
+    <a class="d rv" href="demo.html?muster=rosengarten" target="_blank" rel="noopener"><img src="img/muster/rosengarten.webp" alt="Muster Rosengarten" loading="lazy" width="390" height="693"><span>Rosengarten</span></a>
+    <a class="d rv" href="demo.html?muster=segel" target="_blank" rel="noopener"><img src="img/muster/segel.webp" alt="Muster Segel" loading="lazy" width="390" height="693"><span>Segel</span></a>
+    <a class="d rv" href="demo.html?muster=toskana" target="_blank" rel="noopener"><img src="img/muster/toskana.webp" alt="Muster Toskana" loading="lazy" width="390" height="693"><span>Toskana</span></a>
+    <a class="d rv" href="demo.html?muster=zitrone" target="_blank" rel="noopener"><img src="img/muster/zitrone.webp" alt="Muster Zitronen" loading="lazy" width="390" height="693"><span>Zitronen</span></a>
+    <a class="d rv" href="demo.html?muster=spitze" target="_blank" rel="noopener"><img src="img/muster/spitze.webp" alt="Muster Spitze" loading="lazy" width="390" height="693"><span>Spitze</span></a>
+    <a class="d rv" href="demo.html?muster=iznik" target="_blank" rel="noopener"><img src="img/muster/iznik.webp" alt="Muster Iznik" loading="lazy" width="390" height="693"><span>Iznik</span></a>
+    <a class="d rv" href="demo.html?muster=samt" target="_blank" rel="noopener"><img src="img/muster/samt.webp" alt="Muster Samt &amp; Rosen" loading="lazy" width="390" height="693"><span>Samt &amp; Rosen</span></a>
+    <a class="d rv" href="demo.html?muster=aquarell" target="_blank" rel="noopener"><img src="img/muster/aquarell.webp" alt="Muster Aquarell" loading="lazy" width="390" height="693"><span>Aquarell</span></a>
   </div>
 </div></section>
 
 <section><div class="wrap">
   <div class="sec-h rv"><div class="eyebrow">Alles dabei</div><h2>Mehr als eine Karte</h2></div>
   <div class="feat">
-    <div class="f rv"><div class="i">✉️</div><div><b>Zu- und Absagen</b><p>Gäste antworten auf der Karte, mit Namen aller Personen. Ihr seht alles in einer Liste.</p></div></div>
-    <div class="f rv"><div class="i">🔔</div><div><b>E-Mail bei jeder Antwort</b><p>Ihr bekommt sofort Bescheid, wer kommt und wer nicht.</p></div></div>
-    <div class="f rv"><div class="i">📷</div><div><b>Eigene Fotos</b><p>Titelbild und Galerie direkt vom Handy hochladen.</p></div></div>
-    <div class="f rv"><div class="i">⏳</div><div><b>Countdown & Rubbelfeld</b><p>Das Datum zum Freirubbeln und ein Countdown bis zum großen Tag.</p></div></div>
-    <div class="f rv"><div class="i">📍</div><div><b>Ablauf & Anfahrt</b><p>Programm, Orte mit Route, Dresscode, Geschenke und Hotels.</p></div></div>
-    <div class="f rv"><div class="i">🇹🇷</div><div><b>Deutsch & Türkisch</b><p>Gäste schalten die Sprache mit einem Tipp um.</p></div></div>
+    <div class="f rv"><div><b>Zu- und Absagen</b><p>Gäste antworten auf der Karte, mit Namen aller Personen. Ihr seht alles in einer Liste.</p></div></div>
+    <div class="f rv"><div><b>E-Mail bei jeder Antwort</b><p>Ihr bekommt sofort Bescheid, wer kommt und wer nicht.</p></div></div>
+    <div class="f rv"><div><b>Eigene Fotos</b><p>Titelbild und Galerie direkt vom Handy hochladen.</p></div></div>
+    <div class="f rv"><div><b>Countdown & Rubbelfeld</b><p>Das Datum zum Freirubbeln und ein Countdown bis zum großen Tag.</p></div></div>
+    <div class="f rv"><div><b>Ablauf & Anfahrt</b><p>Programm, Orte mit Route, Dresscode, Geschenke und Hotels.</p></div></div>
+    <div class="f rv"><div><b>Deutsch & Türkisch</b><p>Gäste schalten die Sprache mit einem Tipp um.</p></div></div>
   </div>
 </div></section>
 
@@ -159,7 +151,7 @@ footer{padding:40px 0 60px;text-align:center;color:var(--muted);font-size:14px}
   <details><summary>Wer kann die Karte sehen?</summary><p>Nur wer den Link hat. Die Karte wird nicht in Suchmaschinen gelistet.</p></details>
 </div></section>
 
-<footer><div class="wrap">✦ Digitale Hochzeitseinladung · <a href="app.html#anmelden">Anmelden</a></div></footer>
+<footer><div class="wrap">Digitale Hochzeitseinladung · <a href="app.html#anmelden">Anmelden</a></div></footer>
 
 <script>
 /* angemeldet? Dann direkt zu "Meine Karten" verlinken */
@@ -169,13 +161,6 @@ try {
     const c = document.getElementById("ctaMain"); c.textContent = "Zu meinen Karten"; c.href = "app.html#karten";
   }
 } catch {}
-/* Blütenblätter im Telefon */
-const scr = document.getElementById("scr");
-if (!matchMedia("(prefers-reduced-motion: reduce)").matches) for (let i = 0; i < 12; i++) {
-  const p = document.createElement("i"); p.className = "petal";
-  p.style.left = Math.random() * 100 + "%"; p.style.animationDuration = 6 + Math.random() * 6 + "s"; p.style.animationDelay = -Math.random() * 10 + "s";
-  p.style.background = ["#ead2c9", "#f6ebe6", "#d9b9ad"][i % 3]; scr.appendChild(p);
-}
 const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } }), { threshold: .15 });
 document.querySelectorAll(".rv").forEach(el => io.observe(el));
 </script>

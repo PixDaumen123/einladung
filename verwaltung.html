@@ -215,14 +215,32 @@ $("#gen").onclick = () => {
   $("#cfg").textContent = JSON.stringify(cfg, null, 2);
   const base = v("base") || (BE ? BE.site : "https://DEINE-DOMAIN/");
   $("#links").innerHTML = Object.entries(guests).map(([k,g]) => {
-    const link = base + "#" + k;
-    const txt = g.lang==="tr" ? `Sevgili ${g.name}, düğün davetiyemiz: ${link}` : `Liebe/r ${g.name}, hier ist eure Einladung zu unserer Hochzeit: ${link}`;
-    return `<tr><td>${esc(g.name)} <small>(${g.max}, ${g.lang})</small></td><td><code>${esc(link)}</code></td><td><button type="button" data-copy="${esc(txt)}">Nachricht kopieren</button></td></tr>`;
+    const link = base + (g.lang === "tr" && BE && base === BE.site ? "davetiye.html" : "") + "#" + k;
+    const txt = waText({lang:g.lang, names:[cfg.couple.a, cfg.couple.b].filter(Boolean).join(" & "), date:cfg.date, deadline:cfg.rsvp.deadline, guest:g.name, url:link});
+    return `<tr><td>${esc(g.name)} <small>(${g.max}, ${g.lang})</small></td><td><code>${esc(link)}</code></td><td><button type="button" data-copy="${esc(txt)}">Nachricht kopieren</button> <a target="_blank" rel="noopener" href="https://wa.me/?text=${encodeURIComponent(txt)}">WhatsApp öffnen</a></td></tr>`;
   }).join("");
   $("#links").querySelectorAll("[data-copy]").forEach(b => b.onclick = () => copy(b.dataset.copy, b));
   $("#msg").textContent = `${Object.keys(guests).length} Gäste, Konfiguration bereit.`;
 };
 
+/* Begleittext für WhatsApp. Türkische Einladungen laufen über davetiye.html, damit auch die Linkvorschau türkisch ist. */
+const waDate = (d, l) => { const x = new Date(d); return d && !isNaN(x) ? new Intl.DateTimeFormat(l === "tr" ? "tr-TR" : "de-DE", {day:"numeric", month:"long", year:"numeric"}).format(x) : ""; };
+const waText = ({lang, names, date, deadline, guest, url}) => {
+  const d = waDate(date, lang), bis = waDate(deadline ? deadline + "T12:00:00" : "", lang);
+  return (lang === "tr" ? [
+    guest ? `Merhaba ${guest},` : "Sevgili ailemiz ve dostlarımız,",
+    `evleniyoruz ve bu özel günümüzde sizi de aramızda görmek istiyoruz.${d ? `\nDüğün tarihimiz: ${d}` : ""}`,
+    `Davetiyemiz:\n${url}`,
+    bis ? `Lütfen ${bis} tarihine kadar davetiye üzerinden yanıt verin.` : "Lütfen davetiye üzerinden yanıt verin.",
+    names
+  ] : [
+    guest ? `Hallo ${guest},` : "Liebe Familie, liebe Freunde,",
+    `wir heiraten${d ? ` am ${d}` : ""} und möchten euch herzlich zu unserer Hochzeit einladen.`,
+    `Hier ist eure Einladung:\n${url}`,
+    bis ? `Bitte antwortet bis zum ${bis} direkt in der Einladung.` : "Bitte antwortet direkt in der Einladung.",
+    names
+  ]).filter(Boolean).join("\n\n");
+};
 const copy = async (txt, btn) => {
   try { await navigator.clipboard.writeText(txt); const o=btn.textContent; btn.textContent="Kopiert"; setTimeout(()=>btn.textContent=o,1500); }
   catch { $("#msg").textContent = "Kopieren nicht erlaubt. Bitte Text markieren."; }

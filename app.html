@@ -164,7 +164,26 @@ const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt
 const main = $("#main");
 const toast = (t, ms = 2600) => { const el = $("#toast"); el.textContent = t; el.classList.add("on"); clearTimeout(toast.t); toast.t = setTimeout(() => el.classList.remove("on"), ms); };
 const store = { get(k){ try { return JSON.parse(localStorage.getItem(k)); } catch { return null; } }, set(k,v){ try { v == null ? localStorage.removeItem(k) : localStorage.setItem(k, JSON.stringify(v)); } catch {} } };
-const linkOf = tok => SITE + "#" + tok;
+const linkOf = (tok, lang) => SITE + (lang === "tr" ? "davetiye.html" : "") + "#" + tok;
+/* Begleittext für WhatsApp. Türkische Einladungen laufen über davetiye.html, damit auch die Linkvorschau türkisch ist. */
+const waDate = (d, l) => { const x = new Date(d); return d && !isNaN(x) ? new Intl.DateTimeFormat(l === "tr" ? "tr-TR" : "de-DE", {day:"numeric", month:"long", year:"numeric"}).format(x) : ""; };
+const waText = ({lang, names, date, deadline, guest, url}) => {
+  const d = waDate(date, lang), bis = waDate(deadline ? deadline + "T12:00:00" : "", lang);
+  return (lang === "tr" ? [
+    guest ? `Merhaba ${guest},` : "Sevgili ailemiz ve dostlarımız,",
+    `evleniyoruz ve bu özel günümüzde sizi de aramızda görmek istiyoruz.${d ? `\nDüğün tarihimiz: ${d}` : ""}`,
+    `Davetiyemiz:\n${url}`,
+    bis ? `Lütfen ${bis} tarihine kadar davetiye üzerinden yanıt verin.` : "Lütfen davetiye üzerinden yanıt verin.",
+    names
+  ] : [
+    guest ? `Hallo ${guest},` : "Liebe Familie, liebe Freunde,",
+    `wir heiraten${d ? ` am ${d}` : ""} und möchten euch herzlich zu unserer Hochzeit einladen.`,
+    `Hier ist eure Einladung:\n${url}`,
+    bis ? `Bitte antwortet bis zum ${bis} direkt in der Einladung.` : "Bitte antwortet direkt in der Einladung.",
+    names
+  ]).filter(Boolean).join("\n\n");
+};
+const cardText = (tok, c) => waText({lang: c.defaultLang === "tr" ? "tr" : "de", names: [c.couple?.a, c.couple?.b].filter(Boolean).join(" & "), date: c.date, deadline: c.rsvp?.deadline, url: linkOf(tok, c.defaultLang)});
 const fmtDate = d => { try { return new Intl.DateTimeFormat("de-DE", {day:"numeric", month:"long", year:"numeric"}).format(new Date(d)); } catch { return ""; } };
 const ERR = e => {
   const m = String(e?.message || e || "");
@@ -380,18 +399,21 @@ async function viewCards(){
       <div class="body"><div class="muted small">${c.date ? esc(fmtDate(c.date)) : "Datum offen"}</div>
         <div class="stats"><span class="stat">Geöffnet <b>${c.opens}</b></span><span class="stat">Zusagen <b>${c.yes}</b></span><span class="stat">Personen <b>${c.persons}</b></span><span class="stat">Absagen <b>${c.no}</b></span></div>
         <div class="row" style="gap:8px">
-          <button class="btn small solid" data-share="${esc(c.token)}" data-names="${esc((c.couple?.a||"")+" & "+(c.couple?.b||""))}">Link teilen</button>
+          <button class="btn small solid" data-share="${esc(c.id)}">Link teilen</button>
           <button class="btn small" data-edit="${esc(c.id)}">Bearbeiten</button>
           <button class="btn small" data-rs="${esc(c.id)}">Antworten</button>
         </div></div></article>`; }).join("");
   $("#nw").onclick = () => nav.set("#neu");
   $$("[data-edit]").forEach(b => b.onclick = () => nav.set("#bearbeiten/" + b.dataset.edit));
   $$("[data-rs]").forEach(b => b.onclick = () => nav.set("#antworten/" + b.dataset.rs));
-  $$("[data-share]").forEach(b => b.onclick = () => share(b.dataset.share, b.dataset.names));
+  // Volle Kartendaten vorab laden: navigator.share braucht den direkten Klick, Nachladen beim Tippen wäre zu spät.
+  const full = Object.fromEntries(cards.map(c => [c.id, {token: c.token, config: c}]));
+  $$("[data-share]").forEach(b => b.onclick = () => share(full[b.dataset.share]));
+  cards.forEach(async c => { const { data } = await sb.rpc("my_card", { p_id: c.id }); if (data?.config) full[c.id] = data; });
 }
-async function share(tok, names){
-  const url = linkOf(tok), text = `Wir heiraten! 💍 Hier ist unsere Einladung: ${url}`;
-  if (navigator.share) { try { await navigator.share({ title: names, text: `Wir heiraten! 💍 Hier ist unsere Einladung:`, url }); return; } catch (e) { if (e.name === "AbortError") return; } }
+async function share({ token, config }){
+  const text = cardText(token, config);
+  if (navigator.share) { try { await navigator.share({ text }); return; } catch (e) { if (e.name === "AbortError") return; } }
   open("https://wa.me/?text=" + encodeURIComponent(text), "_blank", "noopener");
 }
 async function copy(t){ try { await navigator.clipboard.writeText(t); toast("Link kopiert"); } catch { prompt("Link kopieren:", t); } }
@@ -637,14 +659,15 @@ async function viewDone(id){
   main.innerHTML = `<div class="center"><span class="spinner"></span></div>`;
   const { data, error } = await sb.rpc("my_card", { p_id: id });
   if (error) { main.innerHTML = `<div class="msg err">${esc(ERR(error))}</div>`; return; }
-  const url = linkOf(data.token), names = `${data.config.couple?.a} & ${data.config.couple?.b}`;
+  const url = linkOf(data.token, data.config.defaultLang), text = cardText(data.token, data.config);
   document.title = "Eure Karte ist fertig";
   main.innerHTML = `<div class="panel stack done-box" style="max-width:640px;margin:20px auto;padding:30px 20px">
     <div class="big-ok">✓</div><h1>Eure Karte ist fertig!</h1>
     <p class="muted">Das ist euer persönlicher Link. Schickt ihn per WhatsApp an alle Gäste. Jeder Gast trägt beim Antworten seinen Namen ein, und ihr bekommt eine E-Mail.</p>
     <div class="linkbox"><input type="text" readonly value="${esc(url)}" id="lk" aria-label="Link"><button class="btn solid" id="cp" style="flex:none">Kopieren</button></div>
+    <label class="stack" style="width:100%;max-width:560px;gap:6px;text-align:left"><span class="small muted">Nachricht für WhatsApp (könnt ihr anpassen)</span><textarea id="wt" rows="16">${esc(text)}</textarea></label>
     <div class="row" style="width:100%;max-width:560px">
-      <a class="btn wa" target="_blank" rel="noopener" href="https://wa.me/?text=${encodeURIComponent("Wir heiraten! 💍 Hier ist unsere Einladung: " + url)}">Per WhatsApp senden</a>
+      <a class="btn wa" id="wa" target="_blank" rel="noopener" href="https://wa.me/?text=${encodeURIComponent(text)}">Per WhatsApp senden</a>
       <a class="btn" href="${esc(url)}" target="_blank" rel="noopener">Karte öffnen</a></div>
     <div class="row" style="width:100%;max-width:560px"><button class="btn ghost" id="ed">Bearbeiten</button><button class="btn ghost" id="rs">Antworten ansehen</button><button class="btn ghost" id="ov">Meine Karten</button></div>
   </div>`;
@@ -653,7 +676,7 @@ async function viewDone(id){
   $("#ed").onclick = () => nav.set("#bearbeiten/" + id);
   $("#rs").onclick = () => nav.set("#antworten/" + id);
   $("#ov").onclick = () => nav.set("#karten");
-  void names;
+  $("#wt").oninput = e => { $("#wa").href = "https://wa.me/?text=" + encodeURIComponent(e.target.value); };
 }
 
 /* ================= Antworten ================= */

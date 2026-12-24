@@ -83,6 +83,7 @@ body{overflow-x:hidden}
 @media(min-width:620px){.designs{grid-template-columns:repeat(3,1fr)}}
 .design{border:2px solid transparent;border-radius:14px;padding:0;background:none;cursor:pointer;text-align:left;display:flex;flex-direction:column;gap:6px}
 .design .sw{aspect-ratio:3/4;border-radius:12px;position:relative;overflow:hidden;display:grid;place-items:center;box-shadow:0 1px 2px rgba(0,0,0,.08),inset 0 0 0 1px rgba(0,0,0,.05)}
+.design .sw img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 0}
 .design .sw .mono{font-family:var(--f-d);font-size:30px;font-style:italic;z-index:2}
 .design .sw .lbl{position:absolute;bottom:10px;left:0;right:0;text-align:center;font-size:10px;letter-spacing:.18em;text-transform:uppercase;opacity:.75;z-index:2}
 .design .sw svg{position:absolute;inset:0;width:100%;height:100%}
@@ -204,9 +205,29 @@ const SKINS = {
   salbei:{bg:"#f2f1ec", ink:"#2b3a31", acc:"#71886f", gold:"#ad8a45", bloom:"#ead2c9"},
   nacht:{bg:"#142019", ink:"#f1e8d2", acc:"#5d7d66", gold:"#d6b46a", bloom:"#e0c99d"},
   rose:{bg:"#f6eeec", ink:"#43292f", acc:"#7f957c", gold:"#b0895a", bloom:"#eab8bd"},
-  sand:{bg:"#f1ebe0", ink:"#2f2a23", acc:"#878468", gold:"#a3803c", bloom:"#ead6b3"}
+  sand:{bg:"#f1ebe0", ink:"#2f2a23", acc:"#878468", gold:"#a3803c", bloom:"#ead6b3"},
+  pfingstrose:{bg:"#f3ece6", ink:"#3a2a2c", img:"img/muster/pfingstrose.webp", tor:"img/pfingstrose/tor.webp"},
+  jade:{bg:"#e9ecd6", ink:"#2f3a22", img:"img/muster/jade.webp", tor:"img/jade/tor.webp"},
+  rosengarten:{bg:"#e6ebe2", ink:"#2c3a33", img:"img/muster/rosengarten.webp", tor:"img/rosengarten/tor.webp"},
+  segel:{bg:"#eae6dc", ink:"#2b3a44", img:"img/muster/segel.webp", tor:"img/segel/tor.webp"},
+  toskana:{bg:"#f3ead9", ink:"#3b2d20", img:"img/muster/toskana.webp", tor:"img/toskana/tor.webp"},
+  zitrone:{bg:"#fdf6ea", ink:"#1c3f94", img:"img/muster/zitrone.webp", tor:"img/zitrone/tor.webp"},
+  spitze:{bg:"#8fa5bb", ink:"#16293a", img:"img/muster/spitze.webp", tor:"img/spitze/tor.webp"},
+  iznik:{bg:"#f4f7f5", ink:"#164a8c", img:"img/muster/iznik.webp", tor:"img/iznik/tor.webp"},
+  samt:{bg:"#33141a", ink:"#f3e3cf", img:"img/muster/samt.webp", tor:"img/samt/tor.webp"},
+  aquarell:{bg:"#fbf8f3", ink:"#3b332c", img:"img/muster/aquarell.webp"}
 };
 const DESIGNS = [
+  {id:"pfingstrose", name:"Pfingstrosen", sub:"Gemalter Vorhang", style:{opener:"tor", skin:"pfingstrose", effect:"aus"}},
+  {id:"jade", name:"Jadegarten", sub:"Gemalte Flügeltür", style:{opener:"tor", skin:"jade", effect:"aus"}},
+  {id:"rosengarten", name:"Rosengarten", sub:"Gemalte Flügeltür", style:{opener:"tor", skin:"rosengarten", effect:"aus"}},
+  {id:"segel", name:"Segel", sub:"Morgennebel", style:{opener:"tor", skin:"segel", effect:"aus"}},
+  {id:"toskana", name:"Toskana", sub:"Blick durch den Bogen", style:{opener:"tor", skin:"toskana", effect:"aus"}},
+  {id:"zitrone", name:"Zitronen", sub:"Kacheltür", style:{opener:"tor", skin:"zitrone", effect:"aus"}},
+  {id:"spitze", name:"Spitze", sub:"Spitzentür", style:{opener:"tor", skin:"spitze", effect:"aus"}},
+  {id:"iznik", name:"Iznik", sub:"Kacheltür", style:{opener:"tor", skin:"iznik", effect:"aus"}},
+  {id:"samt", name:"Samt & Rosen", sub:"Samtvorhang", style:{opener:"tor", skin:"samt", effect:"aus"}},
+  {id:"aquarell", name:"Aquarell", sub:"Kuvert mit Siegel", style:{opener:"kuvert", skin:"aquarell", effect:"aus"}},
   {id:"garten",   name:"Salbei-Garten",   sub:"Kuvert · Blütenblätter", style:{opener:"kuvert", skin:"salbei", effect:"blaetter"}},
   {id:"klassik",  name:"Klassik",         sub:"Klappkarte · Goldstaub",  style:{opener:"gate",   skin:"salbei", effect:"gold"}},
   {id:"romantik", name:"Rosé-Romantik",   sub:"Wachssiegel · Blüten",    style:{opener:"seal",   skin:"rose",   effect:"blaetter"}},
@@ -218,10 +239,13 @@ const DESIGNS = [
   {id:"samtrose", name:"Samt & Rosé",     sub:"Samt & Gold · Blüten",    style:{opener:"velvet", skin:"rose",   effect:"blaetter"}}
 ];
 const OPENERS = [["kuvert","Kuvert"],["gate","Klappkarte"],["seal","Wachssiegel"],["velvet","Samt & Gold"]];
-const SKINLIST = [["salbei","Salbei"],["nacht","Nachtgrün"],["rose","Rosé"],["sand","Sand"]];
+const OPENERS_PAINT = [["tor","Gemaltes Tor"],["kuvert","Kuvert"]];
+const painted = skin => !!SKINS[skin]?.tor;
+const SKINLIST = [["salbei","Salbei"],["nacht","Nachtgrün"],["rose","Rosé"],["sand","Sand"],["aquarell","Aquarell"],["pfingstrose","Pfingstrosen"],["jade","Jadegarten"],["rosengarten","Rosengarten"],["segel","Segel"],["toskana","Toskana"],["zitrone","Zitronen"],["spitze","Spitze"],["iznik","Iznik"],["samt","Samt & Rosen"]];
 const EFFECTS = [["blaetter","Blütenblätter"],["gold","Goldstaub"],["aus","Ohne"]];
 const swatch = (st, mono) => {
   const k = SKINS[st.skin] || SKINS.salbei;
+  if (k.img) return `<div class="sw" style="background:${k.bg}"><img src="${k.img}" alt="" loading="lazy" width="390" height="693"></div>`;
   const shape = st.opener === "gate"
     ? `<rect x="0" y="0" width="50%" height="100%" fill="${k.bg}" stroke="${k.gold}" stroke-opacity=".5"/><rect x="50%" y="0" width="50%" height="100%" fill="${k.bg}" stroke="${k.gold}" stroke-opacity=".5"/>`
     : st.opener === "velvet"
@@ -394,7 +418,7 @@ async function viewCards(){
   $("#cl").innerHTML = `<button class="new" id="nw"><div class="stack" style="align-items:center;gap:6px"><span class="plus">+</span>${draft ? "Entwurf fortsetzen" : "Neue Karte erstellen"}<span class="small muted">Dauert ca. 5 Minuten</span></div></button>` +
     cards.map(c => {
       const k = SKINS[c.style?.skin] || SKINS.salbei;
-      const bg = c.cover ? `background-image:linear-gradient(rgba(0,0,0,.25),rgba(0,0,0,.25)),url('${esc(c.cover)}');color:#fff` : `background:${k.bg};color:${k.ink}`;
+      const bg = c.cover ? `background-image:linear-gradient(rgba(0,0,0,.25),rgba(0,0,0,.25)),url('${esc(c.cover)}');color:#fff` : k.tor ? `background:linear-gradient(rgba(0,0,0,.42),rgba(0,0,0,.42)),url('${k.tor}') center/cover;color:#fff` : `background:${k.bg};color:${k.ink}`;
       return `<article class="kcard"><div class="thumb" style="${bg}"><div class="nm">${esc(c.couple?.a || "?")} &amp; ${esc(c.couple?.b || "?")}</div></div>
       <div class="body"><div class="muted small">${c.date ? esc(fmtDate(c.date)) : "Datum offen"}</div>
         <div class="stats"><span class="stat">Geöffnet <b>${c.opens}</b></span><span class="stat">Zusagen <b>${c.yes}</b></span><span class="stat">Personen <b>${c.persons}</b></span><span class="stat">Absagen <b>${c.no}</b></span></div>
@@ -506,7 +530,7 @@ const PANES = {
     p.innerHTML = `<div class="step-h"><h2>Wählt euer Design</h2><p class="muted">Tippt ein Muster an. Rechts bzw. über „Vorschau“ seht ihr es sofort. Alles lässt sich später ändern.</p></div>
       <div class="designs" id="dg"></div>
       <details class="more"><summary>Selbst kombinieren</summary><div class="stack">
-        <div><div class="small muted" style="margin-bottom:6px">Öffnung</div><div class="chips" data-st="opener">${OPENERS.map(([v,l])=>`<button type="button" class="chip" data-v="${v}">${l}</button>`).join("")}</div></div>
+        <div><div class="small muted" style="margin-bottom:6px">Öffnung</div><div class="chips" data-st="opener">${[...OPENERS, OPENERS_PAINT[0]].map(([v,l])=>`<button type="button" class="chip" data-v="${v}">${l}</button>`).join("")}</div></div>
         <div><div class="small muted" style="margin-bottom:6px">Farbwelt</div><div class="chips" data-st="skin">${SKINLIST.map(([v,l])=>`<button type="button" class="chip" data-v="${v}">${l}</button>`).join("")}</div></div>
         <div><div class="small muted" style="margin-bottom:6px">Effekt</div><div class="chips" data-st="effect">${EFFECTS.map(([v,l])=>`<button type="button" class="chip" data-v="${v}">${l}</button>`).join("")}</div></div>
       </div></details>
@@ -517,7 +541,10 @@ const PANES = {
       $("#dg").innerHTML = DESIGNS.map(d => `<button type="button" class="design" data-d="${d.id}" aria-pressed="${K.designId===d.id}">${swatch(d.style, mono)}<span class="t">${d.name}</span><span class="s">${d.sub}</span></button>`).join("");
       $$("#dg [data-d]").forEach(b => b.onclick = () => { const d = DESIGNS.find(x => x.id === b.dataset.d); K.designId = d.id; K.style = {...d.style}; changed(); draw(); pushPreview(true); });
       $$("[data-st]").forEach(g => $$(".chip", g).forEach(c => { c.setAttribute("aria-pressed", K.style[g.dataset.st] === c.dataset.v);
-        c.onclick = () => { K.style[g.dataset.st] = c.dataset.v; K.designId = DESIGNS.find(d => d.style.opener===K.style.opener && d.style.skin===K.style.skin && d.style.effect===K.style.effect)?.id || ""; changed(); draw(); pushPreview(true); }; }));
+        if (g.dataset.st === "opener") c.hidden = painted(K.style.skin) ? !OPENERS_PAINT.some(o => o[0] === c.dataset.v) : c.dataset.v === "tor";
+        c.onclick = () => { K.style[g.dataset.st] = c.dataset.v;
+          if (g.dataset.st === "skin") { if (painted(c.dataset.v)) { K.style.opener = "tor"; K.style.effect = "aus"; } else if (K.style.opener === "tor") K.style.opener = "kuvert"; }
+          K.designId = DESIGNS.find(d => d.style.opener===K.style.opener && d.style.skin===K.style.skin && d.style.effect===K.style.effect)?.id || ""; changed(); draw(); pushPreview(true); }; }));
       $$("#lg .chip").forEach(c => { c.setAttribute("aria-pressed", K.lang === c.dataset.l); c.onclick = () => {
         const old = K.lang, nl = c.dataset.l; if (old === nl) return;
         if (K.headline === TXT[old].headline) K.headline = TXT[nl].headline;
